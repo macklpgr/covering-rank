@@ -1,0 +1,854 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor,booktabs}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{muted}{HTML}{494949}
+\hypersetup{pdftitle={Small doubling and the rank of a covering progression},
+pdfauthor={Mack Grenfell},
+pdfsubject={Mathematics and writing by GPT-6.3 Astra (Codex), directed by Mack Grenfell. Checks by Claude Opus and Claude Sonnet},
+linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand\headrulewidth{0pt}
+\fancyhead[L]{\small\itshape\color{muted}Small doubling and the rank of a covering progression}
+\fancyhead[R]{\small\color{muted}\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\color{muted}\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}
+{1.25ex plus .2ex}{\normalfont\large\bfseries\color{coal}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.6ex plus -1ex minus -.2ex}
+{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{coal}}}
+\makeatother
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\newcommand{\hexagonref}{\href{https://hexagonmath.org/2612.10513}{hexagon:2612.10513}}
+\begin{document}
+\thispagestyle{first}
+\widowpenalty=9000\clubpenalty=9000
+\begin{center}
+{\fontsize{23}{27}\selectfont Small doubling and the rank\\of a covering progression\par}
+\vspace{4mm}
+Mack Grenfell\\[1mm]
+28 December 2026
+\end{center}
+
+\begin{abstract}\noindent
+Let $A$ be a finite nonempty subset of an abelian group with
+$|A+A|\le K|A|$, $K\ge2$. We cover $A$ by translates of one proper
+symmetric coset progression of size at most $|A|$ and rank at most
+$\lfloor\log_2 K+1\rfloor$. The number of translates is
+$K^{O((\log\log K)^3)}$ as $K\to\infty$. In torsion-free groups
+this gives the scale proposed by Green and Tao in Remark~1.9 of
+\cite{green-tao}. We prove a version with arbitrarily small positive
+rank slack and give a tradeoff with the number of translates.
+The proof uses a convex cover from \cite{cover} and two orders of
+compression, one on box parameters and one on window positions.
+\end{abstract}
+
+\section{Rank and translate count}\label{sec:angular-rank}
+Throughout $A$ is a finite nonempty subset of an abelian group $G$.
+We use natural logarithms unless the base is shown.
+
+
+Write $\kappa=\log_2 K$ and $L=2+\kappa$. A symmetric coset box is
+\[
+ P=\left\{u+\sum_{i=1}^r n_ix_i:
+       u\in H,\ n_i\in\Z,\ |n_i|\le l_i\right\},
+\]
+where $x_i\in G$, $H$ is a finite subgroup and the $l_i$ are positive integers. The rank is $r$. In rank zero $P=H$. The box is $m$-proper if the parametrization stays
+injective with bounds $ml_i$. Proper means $1$-proper.
+
+\begin{theorem}\label{thm:angular-rank}
+Let $|A+A|\le K|A|$ with $K\ge2$, and let $0<\varepsilon\le1$.
+Write $j=\lfloor\kappa+\varepsilon\rfloor$. For integers $m\ge1$ and
+$0\le h\le\kappa$, the set $A$ is covered by at most
+\[
+ (3m)^{j+h}\exp\left(O\left(
+ \kappa\log(L/\varepsilon)\left(1+\log\frac{L}{1+h}\right)^2\right)\right)
+\]
+translates of a symmetric $m$-proper coset box of size at most $|A|$
+and rank at most $j+h$. The implied constant is absolute.
+\end{theorem}
+
+For torsion-free groups Green and Tao \cite[Theorem 1.7]{green-tao}
+obtained rank $j$ and size at most $|A|$ with
+$\exp(O(K^3\log^3 K))\varepsilon^{-O(K)}$ translates.
+At $h=0$ and $\varepsilon=m=1$ we obtain
+$K^{O((\log\log K)^3)}$ translates for large $K$.
+This reaches the scale proposed in their Remark 1.9. The progression
+is proper, and in a torsion-free group its subgroup is trivial.
+Taking $h$ proportional to $\kappa$ reduces the logarithm of the
+translate count to $O(\kappa\log L)$ for fixed proportion, $\varepsilon$ and $m$.
+
+\subsection{Earlier results and the starting cover}
+
+Bilu's result and its quantitative development by Green and Tao
+are discussed in \cite[Section 1]{green-tao}. Sanders
+\cite[Section 12.7]{sanders} also discusses lowering the cost of
+compression. For integer sets satisfying a non-degeneracy condition,
+van Hintum and Keevash \cite[Theorem 1.4]{local} give a cover of
+rank $\lfloor\log_2(|A+A|/|A|)\rfloor$ with a size factor depending
+on the parameters of that condition.
+
+A symmetric convex coset progression has the form
+$H+\phi(\Lambda\cap Q)$, where $Q$ is an origin-symmetric convex
+body, $\Lambda$ is a full lattice in the same space and $\phi$ is
+a homomorphism from $\Lambda$ to $G$. Its rank is the lattice rank.
+It is proper if the parametrization by pairs is injective.
+Raghavan \cite[Theorem 1.4]{raghavan} gives a convex coset cover with
+rank, log translate count and log size ratio at most $O(\kappa\log L)$.
+For integer sets Vost\v r\'ak \cite[paper 02, Corollary 1.5]{vostrak}
+states a box bound of rank at most $\lceil5\log_2(2K)\rceil$,
+size at most $|A|$ and log translate count $O(\kappa\log L)$ for
+fixed properness. We have not verified that manuscript and do not
+use its claims. Lovett and Regev \cite[Theorem 1.4]{lr} give examples
+requiring $K^{\Omega(\log\log K)}$ translates for boxes of rank
+$O(\log K)$ and size at most $|A|$. Polynomial Freiman--Ruzsa over
+the integers, which allows convex bodies, remains open.
+
+Our starting point is Theorem~4 of the companion preprint
+\cite{cover}. With $d=\log(3K)$ sufficiently large and
+$p=u=\log(2d)$ it gives a cover by $\exp(O(du))$ translates of a
+proper symmetric convex coset progression of rank $O(d)$ and size
+at most $|A|\exp(O(du))$. For smaller $K$ use a fixed sufficiently
+large upper bound here only. Since $\kappa\ge1$, in either case
+the rank is $O(\kappa)$ and both logarithmic costs are
+$O(\kappa\log L)$. This input uses the weak polynomial Freiman--Ruzsa
+theorem of Gowers, Green, Manners and Tao \cite[Theorem 1.3]{ggmt}
+on a lifted set. That theorem by itself controls the affine dimension
+of a large subset.
+
+The proof uses two orders of compression, building on \cite[Lemma 2.8]{green-tao}. In a moving window we
+compress the longest parameter intervals first. A concentration on
+short axes can then pay for fixing some of those parameters. In the
+space of window positions we compress the angles associated to short
+relations first. A large projection there locates many old translates
+that can be merged when we quotient by those relations. We keep
+both savings estimates for every initial segment. This lets us
+choose the number of dimensions to remove at each step.
+
+\section{Passing to boxes and projecting relations}
+Projection to remove relations in a coset progression goes back to
+Tao and Vu \cite[Section 5]{tv}. For related comparisons between
+convex progressions and boxes see \cite{john}.
+We record how to keep the losses within $(2+r)^{O(r)}$. In Euclidean coordinates, $\det\Lambda$ denotes the covolume in the span of a lattice $\Lambda$.
+
+\begin{lemma}\label{lem:sr-inner}
+A proper symmetric convex coset progression of rank $r$ is covered by $(2+r)^{O(r)}$ translates of a proper symmetric coset box contained in it, of no higher rank and with the same subgroup.
+\end{lemma}
+\begin{proof}
+Restrict the lattice $\Lambda$ and body $Q$ to the span of $\Lambda\cap Q$, writing $r$ for the resulting dimension. In dimension zero the subgroup alone suffices. Assume $r>0$. Take as coordinate basis an $r$-tuple from $\Lambda\cap Q$ of maximum absolute determinant. Then $\Z^r\subset\Lambda$, the body contains the unit $\ell^1$ ball, and $\Lambda\cap Q\subset[-1,1]^r$ by column replacement.
+
+Choose $v_i\in\Lambda$ successively of least Euclidean length $\lambda_i$ outside the span of the previous vectors. In orthonormal coordinates adapted to their flag the box of radii $\lambda_i/(3\sqrt r)$ packs by $\Lambda$. Indeed, a nonzero difference with last nonzero coordinate $j$ has length below $\lambda_j$. Thus
+\[
+ \det\Lambda\ \ge\ \prod_{i=1}^r\frac{2\lambda_i}{3\sqrt r}.
+\]
+Take the integer box on $v_i$ of radii $a_i=\lfloor 1/(r^{3/2}\lambda_i)\rfloor$. It lies in the unit $\ell^1$ ball. Replacing the radii by $\lfloor a_i/2\rfloor$ leaves at least $(2+r)^{-O(r)}/\det\Lambda$ points by the determinant bound and $2\lfloor t/2\rfloor+1\ge t/2$ for $t\ge0$. A maximal disjoint family of translates of this smaller box centered at points of $\Lambda\cap Q$ lies in $\Lambda\cap[-2,2]^r$, which has at most $5^r/\det\Lambda$ points by counting cosets of $\Z^r$. Differences of the smaller box lie in the original box, giving the asserted cover. Delete zero radii.
+\end{proof}
+
+For a proper coset box $P$ of positive rank, use normalized lattice coordinates
+\[
+ \Lambda=\prod_i l_i^{-1}\Z,\qquad
+ \phi(z)=\sum_i l_iz_i x_i+H\in G/H,\qquad
+ \mathcal K=\ker\phi.
+\]
+
+\begin{lemma}\label{lem:sr-project}
+Let $V$ be a subspace spanned by elements of $\mathcal K$.
+The box $P$ is covered by $(2+r)^{O(r)}$ translates of a proper
+symmetric coset box of rank at most $r-\dim V$ and size at most
+\[
+ (2+r)^{O(r)}|P|\det(\mathcal K\cap V).
+\]
+We use determinant one in dimension zero. The same translates cover
+the images, including $H$, of all $z\in\Lambda$ whose orthogonal
+projection onto $V^\perp$ has length at most $\sqrt r$.
+\end{lemma}
+\begin{proof}
+Whenever a nonzero vector of the orthogonal projection of
+$\mathcal K$ onto $V^\perp$ has length less than $4\sqrt r$, adjoin
+a preimage to the span. Each step multiplies $\det(\mathcal K\cap V)$
+by at most $4\sqrt r$, by the base-times-height formula followed by
+saturation. There are at most $r$ steps, whose total cost is
+absorbed by the stated factor. Denote the final space again by $V$
+and its orthogonal quotient map by $\pi$.
+
+The sublattice $\Lambda\cap V$ is primitive, so its basis extends to a basis of $\Lambda$. The remaining vectors project to a basis of $\Lambda'=\pi\Lambda$. Define $H'$ by $H'/H=\phi(\Lambda\cap V)$. It is finite since $\mathcal K\cap V$ has full rank in $V$. Factoring covolumes and taking the index in $\Lambda\cap V$ gives
+\[
+ \frac{|H'|}{\det\Lambda'}=
+ \frac{|H|\det(\mathcal K\cap V)}{\det\Lambda}.
+\]
+The induced map $\Lambda'\to G/H'$ has kernel $\pi\mathcal K$, as is seen by subtracting a representative in $\Lambda\cap V$. Lift it to $G$ on a basis. The ball of radius $\sqrt r$ on $\Lambda'$ with subgroup $H'$ thus gives a proper progression containing $P$.
+It also contains the additional images in the statement, since
+further projections can only decrease length.
+
+Put $r'=\dim V^\perp$. The ball has at most $(6r)^{r'}/\det\Lambda'$ lattice points. Indeed, choose $r'$ independent projections of the vectors $e_i/l_i$, all of length at most one. The sublattice they generate has a fundamental parallelepiped contained in the ball of radius $r'$. In each coset of the sublattice, count the points by disjoint translates of this parallelepiped within radius $\sqrt r+r'$, then sum over the index. In rank zero the count is one. Now use $|H|/\det\Lambda\le |P|$ and Lemma~\ref{lem:sr-inner}.
+\end{proof}
+
+\section{Two compression inequalities}
+\subsection{Weighted expansion}
+Let $H$ be a finite abelian group and $B$ a finite nonempty subset of
+$\Z^r\times H$, $r\ge1$. For each $1\le a\le |H|$ let $B_a$ consist
+of the $z\in\Z^r$ whose fibre in $B$ has at least $a$ elements.
+Write $D_a(B)$ for the compression of $B_a$ in coordinates $1,\ldots,r$
+in that order to initial intervals starting at zero. These downsets are
+nested since compression preserves inclusions. Write
+\[
+ w(D)=\sum_{z\in D}2^{|\{i:z_i>0\}|},\qquad
+ \mathcal W(B)=\sum_{a=1}^{|H|} w(D_a(B)).
+\]
+In particular $\sum_a |D_a(B)|=|B|$.
+
+\begin{lemma}\label{lem:exact-weight}
+For finite nonempty $B,C\subset\Z^r\times H$,
+\[
+ |B+C|\ \ge\ \min\big(\mathcal W(B),\mathcal W(C)\big).
+\]
+\end{lemma}
+\begin{proof}
+For a finite nonempty downset $D\subset\Z_{\ge0}^r$ put
+\[
+ V(D)=\bigcup_{z\in D}\prod_{i=1}^r[0,z_i+1/2].
+\]
+Its volume is $2^{-r}w(D)$. Indeed, partition each positive half-axis
+into intervals indexed by $a\ge0$, taking $[0,1/2]$ at zero and
+$(a-1/2,a+1/2]$ for $a>0$. The product cells present have indices
+exactly in $D$. For two such downsets $D,E$ we have
+\[
+ V(D)+V(E)\subseteq \bigcup_{u\in D+E}(u+[0,1]^r)
+\]
+since $D+E$ is downward closed. By Brunn--Minkowski and the
+arithmetic--geometric mean inequality,
+\[
+ |D+E|\ge 2^r\sqrt{\operatorname{vol}(V(D))\operatorname{vol}(V(E))}
+          =\sqrt{w(D)w(E)}.
+\]
+
+Exchange $B,C$ if necessary so that $w(D_1(B))\le w(D_1(C))$.
+Every point of $B_a+C_1$ has a fibre in $B+C$ of size at least $a$,
+by translating a fibre of $B$ by one element of a fibre of $C$.
+Simultaneous line compression of two subsets of $\Z^r$ cannot
+increase their sumset. Indeed each pair of parallel nonempty lines
+of sizes $u,v$ contributes at least $u+v-1$ sums, whereas the
+compressed contributions to any one output line are nested intervals
+of these lengths. Thus
+\[
+ |B_a+C_1|\ge |D_a(B)+D_1(C)|\ge w(D_a(B)),
+\]
+where the last step uses nesting, with empty levels immediate.
+Summation over $a$ proves the lemma.
+\end{proof}
+
+\subsection{Compressing circle coordinates}
+
+Let $\Omega=\T^s\times\R^{r-s}$, where $0\le s\le r$ and
+$\T=\R/\Z$. Use Haar probability on the circles and Lebesgue
+measure on the real axes. Identify each circle with $[0,1)$.
+
+\begin{lemma}\label{lem:angular-torus}
+Let $E,F\subset\Omega$ be finite unions of bounded half-open
+rectangles (closed at the left, open at the right). Compress each set along the first $s$ coordinates
+in order, replacing every circle fibre by the initial interval
+of the same measure. Each compression preserves measure and
+does not increase the measure of any coordinate projection or
+of the sumset. If no point of either final set has more than $b$
+circle coordinates above $\eta$, with $0<\eta\le1/8$ and $0\le b\le s$, then
+\[
+ |E+F|\ge 2^{r-b}e^{-4s\eta}\min(|E|,|F|).
+\]
+\end{lemma}
+
+\begin{proof}
+Use intervals closed on the left throughout. Fix the values of all
+coordinates except the one being compressed. Any pair of nonempty
+fibres of lengths $a,c$ has sum of measure at least $\min(1,a+c)$
+by the circle sum inequality. For these finite unions of intervals
+the inequality follows by applying Cauchy--Davenport to their points
+on a grid of prime order $p$, dividing by $p$ and taking $p$ to
+infinity. After compression the sums contributing to the same
+output fibre are nested intervals of these lengths. This proves the
+sumset assertion by integration.
+
+If a projection deletes the compressed coordinate it stays unchanged.
+Otherwise the unions of parallel fibres in the projection become
+nested intervals with union of measure at most the previous one.
+Subsequent compressions preserve the downward closure in previously
+compressed coordinates by nesting.
+
+On each circle fix $[0,\eta]$ and map $[\eta,1)$ linearly to
+$[\eta,1/2)$. Leave the real coordinates unchanged. This injective
+map decreases the circle coordinates weakly, so it sends each
+compressed set into itself. Its Jacobian on either set is at least
+\[
+ \left(\frac{1/2-\eta}{1-\eta}\right)^b\ge 2^{-b} e^{-4s\eta}
+\]
+almost everywhere.
+The images add without wrap. Ordinary Brunn--Minkowski in $\R^r$
+now gives the displayed lower bound, also when $s=0$.
+\end{proof}
+
+\section{Dual coordinates of the relation lattice}
+
+Use the normalized lattice $\Lambda$ and kernel $\mathcal K$
+of Lemma~\ref{lem:sr-project} for a proper coset box $P$ of rank
+$r\ge1$. Suppose $A$ is covered by $N$ translates of $P$. Write
+\[
+ D=\log(N|P|/|A|),\qquad U=\log N,\qquad
+ R=r\log((2+r)/\varepsilon).
+\]
+Both $D$ and $U$ are nonnegative. If $\mathcal K$ has rank $s$,
+let $\mu_1\le\cdots\le\mu_s$ be its Euclidean successive minima.
+Properness implies $\mu_i>2$, since each lattice vector in
+$[-2,2]^r$ is a difference of parameters of $P$.
+
+There is a basis $\beta_1,\ldots,\beta_s$ of the dual lattice
+$\mathcal K^*$ in the span of $\mathcal K$ satisfying
+\begin{equation}\label{eq:angular-dual}
+ \prod_{i\in I}\mu_i\|\beta_i\|_2\le (2+r)^{O(r)}
+ \qquad\text{for every } I\subseteq\{1,\ldots,s\}.
+\end{equation}
+To see this, write $\nu_1\le\cdots\le\nu_s$ for the dual successive
+minima. Then $\mu_i\nu_{s+1-i}\ge1$ since two independent families
+of sizes $i,s+1-i$ cannot be orthogonal and all the pairings are
+integers. The packing argument of Lemma~\ref{lem:sr-inner} applied
+to the lattice and its dual gives
+$\prod_i\mu_i\nu_{s+1-i}\le(2+r)^{O(r)}$, using reciprocity of
+covolumes. Thus the same upper bound holds for any subproduct.
+Take independent dual vectors $v_i$ realizing $\nu_i$. Inside their
+successive spans the lattice grows by a free quotient of rank one.
+Choose a generator modulo the previous span. Its perpendicular
+component has length at most $\nu_i$, since $v_i$ lies outside
+the previous span. Subtract integer combinations of
+$v_1,\ldots,v_{i-1}$ to reduce its parallel component to length
+at most $\tfrac12\sum_{a<i}\nu_a$. This constructs a lattice
+basis whose $i$th vector has length at most $(1+r)\nu_i$.
+Reverse the order to obtain \eqref{eq:angular-dual}.
+
+Write $\beta(z)=(\langle\beta_i,z\rangle)_{i=1}^s$.
+It maps $\mathcal K$ bijectively onto $\Z^s$.
+For the homomorphism
+\[
+ \psi:\Lambda\times H\to G,\qquad
+ \psi(z,u)=u+\sum_i l_i z_i x_i,
+\]
+let $G_0$ denote its image. Projection of $\ker\psi$ onto
+$\Lambda$ identifies that kernel with $\mathcal K$.
+The map $\psi(z,u)\mapsto\beta(z)\pmod{\Z^s}$ is therefore a
+well-defined homomorphism $\chi:G_0\to\T^s$.
+
+Set $a_i=2\sqrt r\,\|\beta_i\|_2$, $\delta_i=\min(a_i,1/8)$,
+$w_i=a_i+\delta_i$ and $\Delta=\prod_i\delta_i$.
+The range of the $i$th linear functional on the parameter box
+has length at most $a_i$. Equation~\eqref{eq:angular-dual}
+and $\mu_i>2$ give
+\begin{equation}\label{eq:angular-size}
+ \prod_{i\in I} w_i\mu_i\le(2+r)^{O(r)}
+ \quad\text{for all }I,\qquad
+ \prod_i w_i\le(2+r)^{O(r)}\Delta.
+\end{equation}
+For the second inequality, $w_i/\delta_i=2$ when $a_i\le1/8$
+and $w_i/\delta_i\le16a_i$ otherwise.
+All empty products equal one.
+
+\section{The two ordered lists}
+We now work with a cover as in the previous section, using
+$j=\lfloor\kappa+\varepsilon\rfloor$ from Theorem~\ref{thm:angular-rank}.
+
+Suppose $r>j$. Let $b_i=2l_i+1$ and number the axes in increasing
+order of $b_i$. Write $[q]=\{1,\ldots,q\}$, and put
+\[
+ \xi=\varepsilon(\log2)/32,\qquad
+ \eta=\xi/(4r),\qquad
+ Z=R+r\log(2+D+U).
+\]
+We seek two subsets $I\subseteq[r]$, $J\subseteq[s]$ whose total
+size is at least $r-j$. They will give savings when fixing short
+axes and when projecting short relations, respectively. What
+matters is the saving on every initial segment, since choosing the
+right segment will keep the total cost nearly constant.
+
+We first give an elementary covering observation. If $B\subseteq A$,
+$|B|\ge\theta|A|>0$, and $B$ is covered by $M$ translates of a
+proper box $P'$ of rank at most $r$, then
+\begin{equation}\label{eq:prefix-ruzsa}
+ A\text{ is covered by at most } K M 6^r/\theta
+ \text{ translates of }P'.
+\end{equation}
+Indeed the Ruzsa triangle inequality and the box count give
+\[
+ |A+P'|\le |A+B|\,|P'-B|/|B|
+ \le K\theta^{-1} M 2^r |P'|.
+\]
+A maximal disjoint family of translates of $P'$ centered in $A$
+covers $A$ on replacing $P'$ by $P'-P'$, itself covered by at most
+$3^r$ translates of $P'$. For the triangle inequality, fix one
+representation of every $a+x\in A+P'$. The pairs $(a+b,x-b)$
+are then distinct as the sum and $b\in B$ vary.
+
+Define $\beta_{s+1},\ldots,\beta_r$ by taking an orthonormal basis
+of the orthogonal complement of the span of $\mathcal K$.
+For $i>s$ put $a_i=\delta_i=2\sqrt r$, $w_i=a_i+\delta_i$.
+Write $\widetilde\beta(z)$ for the full list of $r$ coordinates
+$\langle\beta_i,z\rangle$, and $\widetilde\chi$ for the homomorphism
+on $G_0$ given by reducing the first $s$ coordinates modulo one.
+The space of window positions is
+\[
+ \Omega=\T^s\times\R^{r-s},\qquad \Delta_*=\prod_{i=1}^r\delta_i,
+\]
+with Haar probability on each circle and Lebesgue measure on the
+real factors.
+
+Choose coset representatives $g_c$ of $G_0$ in $G$. Assign each
+element of $A$ to one covering translate, forming disjoint pieces
+$A_n\subseteq y_n+P$ for $1\le n\le N$. Ignore pieces smaller
+than $\xi|A|/N$, losing at most $\xi |A|$ points.
+Write $A_*$ for the surviving union and keep only its pieces.
+
+\subsection{Moving windows and the first list}
+
+For $t\in\Omega$, take representatives in $[0,1)$ on the circular
+axes and let
+\[
+ B_c(t)=\{(z,h')\in\Lambda\times H:
+       g_c+\psi(z,h')\in A_*,\
+       \widetilde\beta(z)\in t+\textstyle\prod_{i=1}^r(0,\delta_i]\}.
+\]
+For each element of $A_*$ in the coset the lifts have the same real
+coordinates, and the first $s$ coordinates run through all integer
+translates of one vector, once each. Thus each element has at most
+one lift per window, and
+\begin{equation}\label{eq:prefix-average}
+ \sum_c\int_\Omega |B_c(t)|\,dt=\Delta_* |A_*|.
+\end{equation}
+Only finitely many lifts occur, since the angle representatives
+are bounded and $A_*$ is finite. Let $W_c(t)=\mathcal W(B_c(t))$
+in the integer coordinates $l_i z_i$, with zero weight for an empty
+set. Use the compression order $r,r-1,\ldots,1$ for all the sets
+in Lemma~\ref{lem:exact-weight}, which is allowed by reindexing.
+All positive superlevel sets are finite unions of bounded half-open
+rectangles by the window condition.
+
+Choose $I\subseteq[r]$ of maximum size such that the integrated
+count of compressed points with zeros on all of $I$, summed over
+all height levels and all cosets, is at least
+$\xi 2^{-r}\Delta_*|A|$. This is possible by
+\eqref{eq:prefix-average}. Taking the union over at most $2^r$ larger
+patterns shows
+\begin{equation}\label{eq:prefix-weight}
+ \sum_c\int W_c(t)\,dt\ge (1-2\xi)2^{r-|I|}\Delta_*|A|.
+\end{equation}
+
+For each $q\in[r]$, let $f_n$ be the maximum size of a fibre in
+$A_n$ with the first $q$ parameters fixed in the translate $y_n+P$.
+This is well defined by properness. We claim that
+\begin{equation}\label{eq:prefix-fibre}
+ |A|\le \exp(O(Z))\left(\prod_{i\in[q]\setminus I} b_i\right)
+ \sum_n f_n .
+\end{equation}
+
+Fix $c,t$. The original parameter boxes of the pieces in coset $c$
+have lifts translated by the kernel of $\psi$. Call a lift of a
+box active when its containing rectangle in the
+$\widetilde\beta$-coordinates meets the window. Here we take
+rectangles centered at the lifts of $y_n-g_c$, with side lengths
+$a_i$. This contains every parameter point of the box by
+Cauchy--Schwarz. For each piece, the number of active lifts is at
+most $\prod_{i\le s}(2+w_i)\le (2+r)^{O(r)}$ by
+\eqref{eq:angular-size} and $\mu_i>2$. Its integral over $t$ is
+at most $\prod_{i=1}^r w_i\le (2+r)^{O(r)}\Delta_*$.
+Indeed, the kernel translates the angular coordinates by all of
+$\Z^s$, so summing over these shifts unfolds the integral to
+$\R^r$. There the allowable window positions form a rectangle of
+the indicated side lengths, up to endpoints.
+
+Represent the $H$-fibres by one height coordinate starting at zero,
+so all levels are counted at once. In a compressed downset the
+count with coordinates $I\cap[q]$ zero is exactly its projection
+size after deleting these coordinates. This projection size cannot
+increase under any compression. For a deleted coordinate the
+projection stays unchanged, and otherwise unions of parallel fibres
+become nested intervals. Hence we can upper bound the count by
+projecting immediately after compressing the long axes $r,\ldots,q+1$.
+
+Fix the surviving short coordinates $v$ on $[q]\setminus I$.
+The projected fibre over $v$ is a union of downsets in the long
+coordinates and the height. They are indexed by the choices of
+the omitted short coordinates. Write $F_v$ for the sum of $f_n$
+over active lifts whose boxes permit $v$, including multiplicities.
+Each of these downsets has at most $F_v$ points. Indeed fixing
+all $q$ short coordinates before the long compressions leaves at
+most $f_n$ points per compatible lift, and the long compressions
+preserve this count. The downsets are contained in an initial rectangle
+with exactly
+\[
+ N_{\rm box}=|H|\bigl(N(2+r)^{C r}\bigr)^{r-q}\prod_{i>q} b_i
+\]
+integer points, for a sufficiently large absolute integer $C$. In fact on axis $i>q$ the original number of different
+coordinate values is at most $b_i$ times the number of active lifts.
+After compression the values span at most that many initial integers.
+
+If $F_v>0$ it satisfies
+\[
+ F_v\ge\frac{\xi |A|}{N\prod_{i\le q} b_i}
+ =\xi e^{-D}|H|\prod_{i>q} b_i
+\]
+by the deletion of small pieces. The union over the omitted short
+coordinates has size at most $\exp(O(Z))F_v$. To see this, each
+point $z$ of the union satisfies $\prod_i(z_i+1)\le F_v$ by downward
+closure in its own downset. Thicken such points by disjoint unit
+cubes and rescale the containing rectangle to the unit cube of
+dimension $m'=r-q+1$. The product of the new coordinates is then
+at most $F_v/N_{\rm box}$. If $F_v<N_{\rm box}$, the volume of this region is
+\[
+ \frac{F_v}{N_{\rm box}}\sum_{a=0}^{m'-1}
+      \frac{\log^a(N_{\rm box}/F_v)}{a!},
+\]
+by integrating one coordinate at a time, or by taking negative
+logarithms of independent uniforms. Since
+$\log(N_{\rm box}/F_v)\le D+\log(1/\xi)+r(U+C r\log(2+r))$,
+the sum is at most $m'\max(1,\log(N_{\rm box}/F_v))^{m'-1}
+=\exp(O(Z))$ as $m'\le r+1$. Multiplying by $N_{\rm box}$ proves the bound. The cases $F_v=0$ and
+$F_v\ge N_{\rm box}$ are immediate.
+
+Now sum over $v$. Each active lift contributes its $f_n$ at most
+$\prod_{i\in[q]\setminus I} b_i$ times. Integrating over $t$ and
+summing over cosets, the bound on the integral of active lifts
+and the choice of $I$ give \eqref{eq:prefix-fibre}.
+
+Take one maximizing fibre per piece. Their disjoint union $B$
+has size $\sum_n f_n$ and is covered by $N$ translates of the box
+obtained after fixing the first $q$ axes. Apply
+\eqref{eq:prefix-ruzsa} and use $\log K\le r\log2$.
+The resulting box and translate count have parameters
+\begin{align}
+ r'&=r-q,\qquad
+ U'\le U+\sum_{i\in[q]\setminus I}\log b_i+O(Z),\nonumber\\
+ D'&\le D-\sum_{i\in I\cap[q]}\log b_i+O(Z).
+ \label{eq:prefix-axis}
+\end{align}
+In particular $\sum_{i\in I}\log b_i\le D+O(Z)$ by taking $q=r$.
+
+\subsection{Compressing the window positions}
+
+For a coset $d$ let $M_d(v)$ count elements $y\in A+A$ in that
+coset such that
+\[
+ \widetilde\chi(y-g_d)\in v+\textstyle\prod_{i=1}^r(0,2\delta_i]
+ \quad\text{in }\Omega.
+\]
+Thus $\sum_d\int M_d(v)\,dv=2^r\Delta_*|A+A|$.
+For $d=c+c'$ set $\omega=\widetilde\chi(g_c+g_{c'}-g_d)$. We have
+\begin{equation}\label{eq:prefix-sum}
+ M_d(t+t'+\omega)\ge\min(W_c(t),W_{c'}(t')) .
+\end{equation}
+Indeed $\psi$ is injective on $B_c(t)+B_{c'}(t')$.
+A difference in its kernel has integral angular coordinates of
+magnitude at most $2\delta_i<1$, hence vanishes. Apply
+Lemma~\ref{lem:exact-weight}.
+
+For every $y>0$ and $c$ let $E_c(y)=\{t\in\Omega: W_c(t)\ge y\}$.
+Compress all these sets along the circle axes $1,\ldots,s$ in
+that order as in Lemma~\ref{lem:angular-torus}, leaving the real
+axes untouched. Let $J\subseteq[s]$ be a largest set of circle
+coordinates that exceed $\eta$ simultaneously at a point of some
+compressed $E_c(y)$. Such a point exists by
+\eqref{eq:prefix-weight}, allowing $J$ empty when necessary.
+For any two of the superlevel sets $E,F$,
+\[
+ |E+F|\ge 2^{r-|J|}e^{-4s\eta}\min(|E|,|F|).
+\]
+For each $y>0$ take $c$ with $|E_c(y)|$ largest. By
+\eqref{eq:prefix-sum}, the level set of $M_{c+c'}$ at $y$ contains
+a translate of $E_c(y)+E_{c'}(y)$. Sum over $c'$ using distinct
+output cosets and then integrate in $y$. By
+\eqref{eq:prefix-weight},
+\[
+ 2^r\Delta_*|A+A|
+ \ge 2^{r-|J|} e^{-4s\eta}
+     (1-2\xi)2^{r-|I|}\Delta_*|A|.
+\]
+Since $-\log(1-2\xi)\le4\xi$, $4s\eta\le\xi$ and $5\xi<\varepsilon\log2$, we conclude
+\begin{equation}\label{eq:prefix-excess}
+ |I|+|J|\ge r-j .
+\end{equation}
+
+\subsection{Savings from short relations}
+
+Fix $1\le q\le s$ and a superlevel set $E_c(y)$ witnessing $J$.
+Immediately after the first $q$ angular compressions, some point
+already had coordinates exceeding $\eta$ on $J\cap[q]$. Later
+compressions do not add any new tuples on the first $q$ axes.
+Fix the remaining $r-q$ coordinates of that earlier point.
+In the resulting fibre the first $q$ compressions acted internally,
+producing a downset. Its projection onto $J\cap[q]$ has measure
+at least $\eta^{|J\cap[q]|}$, with measure one for the nonempty
+projection to dimension zero.
+
+Let $M$ count the pieces $A_n$ in this coset that contribute some
+element to a window at these fixed remaining coordinates. For each
+piece, the possible window positions in any circle coordinate $i$
+lie in an arc of length at most $w_i$, with the entire circle allowed
+if $w_i\ge1$. This is because its parameter box has coordinate
+range at most $a_i$. Since the compressions on the fibre do not
+increase its projection measures,
+\[
+ \eta^{|J\cap[q]|}
+ \le M\prod_{i\in J\cap[q]} w_i .
+\]
+It follows from \eqref{eq:angular-size} that
+\begin{equation}\label{eq:prefix-cluster}
+ \log M\ge\sum_{i\in J\cap[q]}\log\mu_i-O(R).
+\end{equation}
+In particular the full selected sum is at most $U+O(R)$.
+
+Let $\gamma_1,\ldots,\gamma_s$ be the basis of $\mathcal K$
+dual to $\beta_1,\ldots,\beta_s$, and let
+$V_q=\operatorname{span}(\gamma_1,\ldots,\gamma_q)$.
+Write $\pi$ for orthogonal projection onto $V_q^\perp$.
+The lattice generated by $\beta_{q+1},\ldots,\beta_s$ is dual to
+$\pi\mathcal K$ in its span. Hence, denoting the covolume of this
+list by $d_q$,
+\begin{equation}\label{eq:prefix-det}
+ \det(\mathcal K\cap V_q)=\det\mathcal K\,d_q
+ \le (2+r)^{O(r)}\prod_{i\le q}\mu_i.
+\end{equation}
+Indeed $\det\mathcal K\le\prod_i\mu_i$ using independent vectors
+attaining the minima, and $d_q\le\prod_{q<i\le s}\|\beta_i\|_2$,
+so \eqref{eq:angular-dual} applies.
+
+All $M$ pieces fit after projection in a single bounded region,
+up to a common translation. Choose one contributing element as
+basepoint and choose a lift relative to $g_c$ in its contributing
+window. In every other contributing piece do the same, using
+the same fixed values for the last $r-q$ window coordinates.
+For any further element of a piece use the lift obtained from its
+contributing point by adding their parameter difference in the
+original box. This changes coordinate $i$ by at most $a_i$.
+After subtracting the basepoint lift and projecting, each first
+component therefore belongs to
+\[
+ Q_q=\{z\in V_q^\perp:
+       |\langle\beta_i,z\rangle|\le 2a_i
+       \ \text{for }q<i\le r\}.
+\]
+Here all these linear functionals annihilate $V_q$, and windows
+of width $\delta_i\le a_i$ with the same starting coordinate use
+the same real representatives.
+
+The body $Q_q$ contains the radius-$\sqrt r$ ball in $V_q^\perp$
+and has volume at most $(2+r)^{O(r)}$. Indeed its volume is
+\[
+ (8\sqrt r)^{r-q}
+ \frac{\prod_{q<i\le s}\|\beta_i\|_2}{d_q},
+ \qquad
+ \frac{\prod_{q<i\le s}\|\beta_i\|_2}{d_q}
+ \le\det\mathcal K\prod_{i\le s}\|\beta_i\|_2
+ \le (2+r)^{O(r)}.
+\]
+The middle inequality follows by adjoining the first $q$ vectors
+and bounding the successive heights by their lengths. Thus
+$Q_q$ can be covered by $(2+r)^{O(r)}$ balls of radius
+$\sqrt r/2$. To see this, pack disjoint balls of radius
+$\sqrt r/4$ with centers in $Q_q$. Each has volume at least
+$2^{-(r-q)}$ by an inscribed cube and all lie in $2Q_q$.
+Take a maximal such packing and double the radii. The
+zero-dimensional case requires just one point.
+
+Apply the projection construction of Lemma~\ref{lem:sr-project}
+starting at $V_q$, including any further projections for properness.
+These preserve the covering by balls of radius $\sqrt r/2$.
+In each occupied ball subtract one projected lattice representative
+to put all differences in the radius-$\sqrt r$ ball. The resulting
+differences in $G$ belong to the proper progression in that lemma,
+since the projected lattice coordinates determine their images
+modulo the enlarged subgroup. Thus the union $B$ of the $M$ whole
+pieces is covered by $(2+r)^{O(r)}$ translates of the resulting
+inner box. It has $|B|\ge M\xi|A|/N$. By
+\eqref{eq:prefix-ruzsa}, \eqref{eq:prefix-cluster},
+\eqref{eq:prefix-det} and Lemma~\ref{lem:sr-project},
+the new cover satisfies
+\begin{align}
+ r'&\le r-q,\qquad
+ U'\le U-\sum_{i\in J\cap[q]}\log\mu_i+O(R),\nonumber\\
+ D'&\le D+\sum_{i\in[q]\setminus J}\log\mu_i+O(R).
+ \label{eq:prefix-relation}
+\end{align}
+
+\section{Choosing how many dimensions to remove}
+
+\begin{proof}[Proof of Theorem~\ref{thm:angular-rank}]
+Start with the proper box of rank $O(\kappa)$ and
+$D+U=O(\kappa\log L)$ obtained from \cite[Theorem 4]{cover} as above and
+Lemma~\ref{lem:sr-inner}. Indeed the inner box has no larger size,
+and the lemma adds only $O(\kappa\log L)$ to the log translate count. Put
+\[
+  B_0=1+\log\frac{L}{1+h},\qquad \tau=\frac{1}{100 B_0},
+  \qquad V=D+U .
+\]
+At each step with $e=r-j>h$ we will reduce the rank using either
+\eqref{eq:prefix-axis} or \eqref{eq:prefix-relation}.
+
+By \eqref{eq:prefix-excess}, one of the lists
+$(\log b_i)_{i=1}^r$, $(\log\mu_i)_{i=1}^s$ has at least $e/2$
+marked indices, marking $I$ in the first and $J$ in the second.
+Call that list $c_1\le\cdots\le c_n$, and let $n_*(q)$ count its
+marks through index $q$. With an absolute $C$ large enough,
+the total weight of all marks is at most $V+CZ$, and for each
+$1\le q\le n$ there is a reduction with
+\begin{equation}\label{eq:prefix-balance}
+ r'\le r-q,\qquad
+ V'\le V+\sum_{i=1}^q c_i(1-2\,\mathbf 1_{\{i\ \mathrm{marked}\}})+CZ.
+\end{equation}
+
+Maximize $F(i)=2n_*(i)-(1-\tau)i$ for $0\le i\le\min(e,n)$
+and take a maximizing index $q$. If $F(q)\le\tau e/2$, then
+$n\ge e$, since otherwise $F(n)\ge e-(1-\tau)n>\tau e$.
+For every $0\le i<e$ the number of marks beyond $i$ is at least
+\[
+ \frac{e-(1-\tau)i-\tau e/2}{2}
+ \ge \frac{e-i}{4}.
+\]
+Put $c_0=0$. Multiply these bounds by $c_{i+1}-c_i$ and sum
+from $i=0$ to $e-1$. Each mark at position $a$ contributes
+$c_{\min(a,e)}\le c_a$ to the weighted count. Consequently
+$\sum_{i\le e}c_i\le4(V+CZ)$. In this case use the reduction
+of length $e$ in \eqref{eq:prefix-balance}, reaching rank at
+most $j$ with $V'\ll V+Z$.
+
+Otherwise $F(q)>\tau e/2$, so $q\ge\tau e/4$. In every final
+segment of $[q]$ the proportion of marks is at least $(1-\tau)/2$,
+since $F(q)\ge F(i)$ for every $i<q$. This is
+also true with the nondecreasing weights $c_i$, since their
+restriction to $[q]$ is a nonnegative linear combination of
+indicators of final segments. The sum with signs in
+\eqref{eq:prefix-balance} is therefore at most
+$\tau\sum_{i\le q}c_i$.
+
+If $q\le e/4$ at least $e/4$ marks follow index $q$, giving
+$c_q\le4(V+CZ)/e$. If $q>e/4$, the weighted proportion gives
+$\sum_{i\le q}c_i\le 2(V+CZ)/(1-\tau)$. In both cases
+\[
+ V'\le (1+16\tau q/e)V+O(Z),\qquad q\ge\tau e/4 .
+\]
+Continue until the rank is at most $j+h$. The sum of $q/e$ over
+these steps is $O(B_0)$. Indeed before the last step each term is
+at most $\log(e/e')$ where $e'=r'-j$ is the next excess, and
+$e'\ge h+1$ while we continue. The last term is at most one.
+Thus there are $O(B_0^2)$ steps and the product of the displayed
+multipliers is bounded absolutely. There may also be one terminal
+step costing at most an absolute factor apart from $O(Z)$.
+
+The rank decreases strictly at every step, so the run is finite.
+Write $V_*$ for the largest cost $V$ encountered. Since every
+rank is $O(\kappa)$ we obtain
+\[
+ V_*\ll \kappa B_0^2
+    \left(\log(L/\varepsilon)+\log(2+V_*)\right).
+\]
+Divide by $\kappa B_0^2$ and write the quotient as $x$. We have
+$\log(2+V_*)\le O(\log L)+\log(2+x)$, so
+$x\ll\log(L/\varepsilon)$ by absorption, using $\log(2+x)=o(x)$ as $x\to\infty$. The final box therefore
+has rank at most $j+h$ with
+\[
+ D+U\ll \kappa\log(L/\varepsilon)
+       \left(1+\log\frac{L}{1+h}\right)^2 .
+\]
+
+It remains to normalize the size and order of properness.
+Write $P,H,r$ for the box, subgroup and rank at termination. If $|H|\le |A|$, shrink side lengths one unit at a time until the size is at most $|A|$. If a shrink occurred the final size is at least $|A|/3$ since each unit shrink loses a factor at most three. Interval covers cost at most $2^r$ times the ratio of sizes. Replacing each remaining $l_i$ by $\lfloor l_i/m\rfloor$ costs at most $(3m)^r$ more translates and gives $m$-properness. Delete zero radii.
+
+If $|H|>|A|$, take consecutive members $H_0<H_1$ in a composition series of $H$ with $|H_0|\le |A|<|H_1|$. Let $p'=|H_1|/|H_0|$ be prime, take $x$ generating this quotient and set $l=\lfloor |A|/(4m|H_0|)\rfloor$. The box $H_0+([-l,l]\cap\Z)x$, with the radius deleted if $l=0$, is $m$-proper since $2ml<p'$, and its size lies between $|A|/(4m)$ and $|A|$. Each $H_1$ coset is covered by $\lceil p'/(2l+1)\rceil$ translates, at total cost at most $8m|P|/|A|$ in $P$. This is allowed since $j\ge1$ and $8m\le3(3m)^{j+h}$.
+In either case $\log(|P|/|A|)\le D$ and the previous translates
+cost $e^U$, giving the theorem after absorbing $\exp(O(r))$ in the stated bound.
+\end{proof}
+
+\section{The small-doubling endpoint and a bound for dilates}
+The restriction $K\ge2$ avoids a genuine issue at rank zero.
+For example, take subsets of prime cyclic groups of size tending to
+infinity and density tending to $3/4$. Their doubling is eventually at
+most $3/2$. A rank-zero coset box of size at most the given set must
+be a singleton, so no bounded number of its translates suffices.
+For $1\le K<2$ the theorem still gives a rank-one bound by taking
+$K=2$ and $0<\varepsilon<1$.
+
+\begin{corollary}\label{cor:sr-height}
+Let $|A+A|\le K|A|$, $K\ge2$. Fix $0<\rho\le1$ and suppose $\kappa$ is sufficiently large in
+terms of $\rho$. There is a symmetric proper coset box of rank at
+most $(1+\rho)\kappa$ and size at most $|A|$ covering $A$ by
+$L^{O_\rho(\kappa)}$ translates. For integers $k\ge1$ and $\lambda_1,\ldots,\lambda_k$ with
+$|\lambda_i|\le 2^b$, $b\ge0$, write $\lambda\cdot A=\{\lambda a:a\in A\}$. Then
+\[
+ \left|\sum_{i=1}^k\lambda_i\cdot A\right|
+ \le |A|K^{(1+\rho)b+O_\rho(k\log L)} .
+\]
+\end{corollary}
+\begin{proof}
+Take $\varepsilon=m=1$ and $h=\lfloor\rho\kappa/2\rfloor$.
+Each fixed choice of the $k$ translates contributes at most
+$|H|\prod_i (2k2^b l_i+1)\le |P|(k2^b)^r$ points. Multiply by the $k$th power of the translate count. Here
+$r\le(1+\rho)\kappa$, so $2^{br}\le K^{(1+\rho)b}$, and
+$r\log k=O(\kappa k)$.
+\end{proof}
+
+The leading coefficient one in the rank bound is necessary for a translate count bounded in terms of $K$ and $m$ alone. Take $A=[0,n)^j\cap\Z^j$ and $K=2^j$. Each translate of a box of rank below $j$ lies in a proper affine subspace and meets $A$ in at most $n^{j-1}$ points by projection onto suitable coordinates. Let $n$ grow for fixed $j$. For the height coefficient take $A=[0,2^b)\cap\Z$ with positive integer $b$ and the pair $1,2^b$. Its sumset has $|A|\,2^b$ points and the doubling ratio tends to two. For a comparison at arbitrarily large fixed $K=2^j$, take the $j$-fold product.
+
+\clearpage
+\section*{Contributions and use of AI}
+Mack Grenfell directed the work. GPT-6.3 Astra (Codex) found the
+arguments and drafted and wrote the paper. Each core step received
+one independent AI check by hand derivation. Claude Opus checked
+the starting cover in \cite{cover}. Claude Sonnet checked the
+geometric lemmas, both lists of savings, the iteration and the
+final normalization. The geometric lemmas had no numerical tests.
+Separate tests sampled window positions and checked finite cases
+of the list estimates. The accompanying Python program checks the
+prefix arithmetic. No person has checked the proofs. This paper has
+not been peer reviewed.
+
+Lean verifies only the bookkeeping, including prefix selection,
+iteration and the final bound. It assumes the starting cover,
+the geometric savings with a uniform error up to a specified cost
+and the normalization. In particular it does not verify the
+compression or projection arguments.
+\par\smallskip\noindent\url{https://github.com/macklpgr/covering-rank}
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{ggmt} W. T. Gowers, B. Green, F. Manners and T. Tao,
+\emph{On a conjecture of Marton}, \arxiv{2311.05762v2}.
+\bibitem{green-tao} B. Green and T. Tao,
+\emph{Compressions, convex geometry and the Freiman--Bilu theorem},
+\arxiv{math/0511069}.
+\bibitem{lr} S. Lovett and O. Regev, \emph{A counterexample to a strong
+variant of the polynomial Freiman--Ruzsa conjecture}, \arxiv{1612.03332}.
+\bibitem{raghavan} R. Raghavan,
+\emph{Improved bounds for the Freiman--Ruzsa theorem}, \arxiv{2512.11217v2}.
+\bibitem{tv} T. Tao and V. Vu,
+\emph{John-type theorems for generalized arithmetic progressions and
+iterated sumsets}, \arxiv{math/0701005}.
+\bibitem{cover} M. Grenfell, \emph{Sums of dilates and the cost of convex covers},
+\hexagonref. \url{https://github.com/macklpgr/dilates-convex-covers}.
+\bibitem{local} P. van Hintum and P. Keevash, \emph{Locality in sumsets},
+\arxiv{2304.01189}.
+\bibitem{john} P. van Hintum and P. Keevash,
+Discrete John bounds, Theorem~1.1 of \arxiv{2309.12386}.
+\bibitem{sanders} T. Sanders, \emph{The structure theory of set addition revisited},
+\arxiv{1212.0458}.
+\bibitem{vostrak} D. Vost\v r\'ak, \emph{Linear-dimension quasipolynomial
+Freiman--Ruzsa covering over $\Z$}, manuscript 02 in the
+\href{https://doi.org/10.5281/zenodo.25714720}{Zenodo collection}.
+\end{thebibliography}
+\end{document}

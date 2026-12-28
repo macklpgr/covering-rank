@@ -1,0 +1,104 @@
+def Bukh.doubling : {G : Type} → [AddCommGroup G] → Finset G → ℝ :=
+fun {G} [AddCommGroup G] A => ↑(Finset.image (fun x => x.1 + x.2) (A ×ˢ A)).card / ↑A.card
+def Bukh.Covers : {G : Type} → [AddCommGroup G] → Finset G → Finset G → Finset G → Prop :=
+fun {G} [AddCommGroup G] A X P => ∀ a ∈ A, ∃ c ∈ X, ∃ x ∈ P, a = c + x
+def Bukh.Prefix.part : (ℕ → ℝ) → ℕ → ℝ :=
+fun v n => ∑ i ∈ Finset.range n, v i
+def Bukh.Prefix.seen : (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℝ :=
+fun c z => Bukh.Prefix.part fun i => c i * z i
+inductive Bukh.Prefix.Path : ℝ → ℝ → ℝ → ℝ → ℕ → ℝ → ℝ → Prop
+number of parameters: 4
+constructors:
+Bukh.Prefix.Path.start : ∀ {e₀ T₀ R a : ℝ}, 0 < e₀ → Bukh.Prefix.Path e₀ T₀ R a 0 e₀ T₀
+Bukh.Prefix.Path.step : ∀ {e₀ T₀ R a : ℝ} {m : ℕ} {e T e' T' q : ℝ},
+  Bukh.Prefix.Path e₀ T₀ R a m e T →
+    0 < e' →
+      e' ≤ e - q → a * e ≤ 4 * q → T' ≤ (T + R) * (1 + 16 * a * (q / e)) → Bukh.Prefix.Path e₀ T₀ R a (m + 1) e' T'
+Bukh.Prefix.select {n e : ℕ} {c z : ℕ → ℝ} {a : ℝ} (hc : Monotone c) (hc0 : ∀ (i : ℕ), 0 ≤ c i)
+  (hz : ∀ (i : ℕ), 0 ≤ z i) (hz' : ∀ (i : ℕ), z i ≤ 1) (he : 0 < e) (hs : ↑e ≤ 2 * Bukh.Prefix.part z n) (ha : 0 < a)
+  (ha' : a ≤ 1 / 2) :
+  e ≤ n ∧ Bukh.Prefix.part c e ≤ 4 * Bukh.Prefix.seen c z n ∨
+    ∃ q ≤ min n e,
+      a * ↑e ≤ 4 * ↑q ∧ ↑e * (Bukh.Prefix.part c q - 2 * Bukh.Prefix.seen c z q) ≤ 16 * a * ↑q * Bukh.Prefix.seen c z n
+Bukh.Prefix.bounded {e₀ T₀ R a h : ℝ} {m : ℕ} {e T : ℝ} (p : Bukh.Prefix.Path e₀ T₀ R a m e T) (ht : 0 ≤ T₀)
+  (hr : 0 ≤ R) (ha : 0 < a) (hh : 0 < h) (he : h ≤ e) (horizon : 16 * a * (Real.log e₀ - Real.log h) ≤ 1) :
+  ↑m * a ^ 2 ≤ 1 / 4 ∧ T ≤ (T₀ + ↑m * R) * Real.exp 1
+'Bukh.Prefix.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bukh.Prefix.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Bukh.Prefix.Savings : (ℕ → ℝ → Prop) → ℝ → ℕ → ℝ → Prop :=
+fun ok R e V =>
+  ∃ n c z,
+    Monotone c ∧
+      (∀ (i : ℕ), 0 ≤ c i) ∧
+        (∀ (i : ℕ), 0 ≤ z i) ∧
+          (∀ (i : ℕ), z i ≤ 1) ∧
+            ↑e ≤ 2 * Bukh.Prefix.part z n ∧
+              Bukh.Prefix.seen c z n ≤ V + R ∧
+                ∀ (q : ℕ),
+                  0 < q →
+                    q ≤ min n e →
+                      ∃ e' V', ok e' V' ∧ e' + q ≤ e ∧ V' ≤ V + R + (Bukh.Prefix.part c q - 2 * Bukh.Prefix.seen c z q)
+Bukh.Prefix.finish {ok : ℕ → ℝ → Prop} {R a : ℝ} {h e₀ : ℕ} (hr : 0 ≤ R) (ha : 0 < a) (ha' : a ≤ 1 / 2)
+  (hstart : ok e₀ R) (horizon : 16 * a * (Real.log ↑e₀ - Real.log (↑h + 1)) ≤ 1)
+  (moves : ∀ (e : ℕ) (V : ℝ), h < e → V ≤ Bukh.Prefix.cap R a → ok e V → Bukh.Prefix.Savings ok R e V) :
+  ∃ e V, e ≤ h ∧ V ≤ 9 * (Bukh.Prefix.cap R a + R) ∧ ok e V
+def Bukh.Rank.ProperBox : {G : Type} → [AddCommGroup G] → Finset G → ℕ → ℕ → Prop :=
+fun {G} [AddCommGroup G] P r m =>
+  ∃ H,
+    ∃ (_ : H.carrier.Finite),
+      ∃ l φ,
+        (∀ (i : Fin r), 0 < l i) ∧
+          (∀ (x : G), x ∈ P ↔ ∃ y ∈ H, ∃ z, (∀ (i : Fin r), (z i).natAbs ≤ l i) ∧ x = y + φ z) ∧
+            ∀ y ∈ H,
+              ∀ y' ∈ H,
+                ∀ (z z' : Bukh.Grid r),
+                  (∀ (i : Fin r), (z i).natAbs ≤ m * l i) →
+                    (∀ (i : Fin r), (z' i).natAbs ≤ m * l i) → y + φ z = y' + φ z' → y = y' ∧ z = z'
+def Bukh.Rank.Cost : {G : Type} → Finset G → Finset G → Finset G → ℝ :=
+fun {G} A T P => Real.log (↑T.card * ↑P.card / ↑A.card) + Real.log ↑T.card
+def Bukh.Rank.State : {G : Type} → [AddCommGroup G] → Finset G → ℕ → ℕ → ℝ → Prop :=
+fun {G} [AddCommGroup G] A j e V =>
+  ∃ T P r, Bukh.Covers A T P ∧ Bukh.Rank.ProperBox P r 1 ∧ r - j = e ∧ Bukh.Rank.Cost A T P ≤ V
+def Bukh.Rank.Goal : {G : Type} → [AddCommGroup G] → Finset G → ℕ → ℕ → ℝ → Prop :=
+fun {G} [AddCommGroup G] A b m V =>
+  ∃ T P r, Bukh.Covers A T P ∧ Bukh.Rank.ProperBox P r m ∧ r ≤ b ∧ P.card ≤ A.card ∧ ↑T.card ≤ (3 * ↑m) ^ b * Real.exp V
+def Bukh.Rank.Inputs : ℝ → Prop :=
+fun C =>
+  ∃ D,
+    2 ≤ D ∧
+      ∀ (G : Type) [inst : AddCommGroup G] (A : Finset G),
+        A.Nonempty →
+          ∀ (K ε : ℝ),
+            2 ≤ K →
+              Bukh.doubling A ≤ K →
+                0 < ε →
+                  ε ≤ 1 →
+                    ∀ (h m : ℕ),
+                      ↑h ≤ Bukh.Rank.kappa K →
+                        1 ≤ m →
+                          have j := Bukh.Rank.target K ε;
+                          have R := C * Bukh.Rank.scaleR K ε;
+                          have a := Bukh.Rank.rate C (Bukh.Rank.factor K h);
+                          have valid := fun e V => ↑e ≤ D * Bukh.Rank.kappa K ∧ Bukh.Rank.State A j e V;
+                          (∃ e, valid e R ∧ Real.log ↑e - Real.log (↑h + 1) ≤ C * Bukh.Rank.factor K h) ∧
+                            (∀ (e : ℕ) (V : ℝ),
+                                h < e → V ≤ Bukh.Prefix.cap R a → valid e V → Bukh.Prefix.Savings valid R e V) ∧
+                              ∀ (e : ℕ) (V : ℝ), e ≤ h → valid e V → Bukh.Rank.Goal A (j + h) m (V + R)
+def Bukh.Rank.RankBound : Prop :=
+∃ D,
+  0 < D ∧
+    ∀ (G : Type) [inst : AddCommGroup G] (A : Finset G),
+      A.Nonempty →
+        ∀ (K ε : ℝ),
+          2 ≤ K →
+            Bukh.doubling A ≤ K →
+              0 < ε →
+                ε ≤ 1 →
+                  ∀ (h m : ℕ),
+                    ↑h ≤ Bukh.Rank.kappa K →
+                      1 ≤ m →
+                        Bukh.Rank.Goal A (Bukh.Rank.target K ε + h) m
+                          (D * Bukh.Rank.scaleR K ε * Bukh.Rank.factor K h ^ 2)
+Bukh.Rank.rank_of_inputs {C : ℝ} (hc : 1 ≤ C) (geom : Bukh.Rank.Inputs C) : Bukh.Rank.RankBound
+'Bukh.Prefix.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bukh.Rank.rank_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
