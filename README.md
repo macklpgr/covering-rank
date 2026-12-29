@@ -1,5 +1,7 @@
 # Small doubling and the rank of a covering progression
 
+[Hexagon 2612.10516](https://hexagonmath.org/2612.10516) · [interactive page](https://onlytheorems.com/paper/covering-rank)
+
 [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Finite checks](check/check.py) · [Lean statements](lean/Audit.lean)
 
 If a finite nonempty set $A$ in an abelian group satisfies $|A+A|\le K|A|$ with $K\ge2$, how many directions must a box have to cover $A$ by a controlled number of shifts?
