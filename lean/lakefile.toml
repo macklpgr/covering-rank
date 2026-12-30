@@ -1,5 +1,5 @@
 name = "covering_rank"
-version = "1.0.0"
+version = "2.0.0"
 defaultTargets = ["Audit"]
 
 [[require]]
@@ -12,3 +12,16 @@ name = "Research"
 
 [[lean_lib]]
 name = "Audit"
+
+[[require]]
+name = "PFR"
+git = "https://github.com/teorth/pfr.git"
+rev = "7d6404b79b11b1a89dd1b6f997a10b14c208c4ed"
+
+[[lean_lib]]
+name = "Projections"
+srcDir = "vendor"
+
+[[lean_lib]]
+name = "ConvexCovers"
+srcDir = "vendor"

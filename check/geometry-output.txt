@@ -1,0 +1,4 @@
+Weighted expansion, both orders and all unordered pairs: 65792
+Oversized cyclic subgroup, including zero radii: 3120
+Radius cutoffs and properness dilates, ranks zero to three: 10968
+Digit example: 729 points, 1457 sums, 4913 lifted sums
