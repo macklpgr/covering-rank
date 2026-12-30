@@ -2,9 +2,8 @@ import Research.Rectified
 import Research.Clusters
 import Research.Positions
 
-/-! The remaining analytic estimates separated from the checked finite
-reductions. In a finite partition of window space, each cell is weighted
-by its measure divided by the volume of one window. -/
+/-! The two incidence bounds and prefix estimates used in the finite
+reductions. Research.MovingWindows constructs them on a common mesh. -/
 noncomputable section
 namespace Bukh.Rank
 open Finset Real Prefix
@@ -77,7 +76,7 @@ theorem windows_of_cells (ha : A.Nonempty) (hK : doubling A ≤ K) (hε : 0 < ε
       (by positivity)) hI) hhi
   exact_mod_cast hh
 
-/-- The precise outstanding estimates, only at the ranks and costs visited
+/-- The estimates used in the iteration, only at the ranks and costs visited
 by the bounded iteration. -/
 def MovingWindows (C D : ℝ) : Prop :=
   ∀ (G : Type) [AddCommGroup G] (A : Finset G), A.Nonempty →

@@ -782,3 +782,315 @@ Bukh.Rank.Dual.cluster_of_lifts {G : Type} [AddCommGroup G] {s r d q : ℕ} {A T
       Real.log ↑T.card - v + δ) :
   Bukh.Rank.Cluster A T (F.box F.l) r q w v δ
 'Bukh.Rank.Dual.cluster_of_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.exists_pieces {G : Type} [AddCommGroup G] {r : ℕ} {A T : Finset G} {ε : ℝ} (ha : A.Nonempty)
+  (F : Bukh.Rank.Frame G r) (hc : Bukh.Covers A T (F.box F.l)) (hε : 0 < ε) : ∃ S, Bukh.Rank.Pieces A T F ε S
+'Bukh.Rank.exists_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Mesh.cells {r : ℕ} {G : Type} [AddCommGroup G] (F : Bukh.Rank.Frame G r) (I : Finset (Fin r)) (m : ℕ)
+  (L : Fin r → ℕ) (f : Bukh.Grid r × ↥F.H →+ Fin r → ℝ) (hm : 0 < m) (hL : ∀ (i : Fin r), 0 < L i)
+  (hper : ∀ i ∈ I, L i ≤ 2 * m)
+  (hsur :
+    ∀ (k : Bukh.Grid r), ∃ p ∈ (Bukh.Rank.Dual.psi F).ker, ∀ (i : Fin r), f p i = if i ∈ I then 2 * ↑m * ↑(k i) else 0)
+  (hint : ∀ p ∈ (Bukh.Rank.Dual.psi F).ker, ∀ (i : Fin r), ∃ a, f p i = if i ∈ I then 2 * ↑m * ↑a else 0)
+  {S A : Finset G} {ε : ℝ} (hS : S ⊆ A) (hsize : (1 - ε / 32) * ↑A.card ≤ ↑S.card) :
+  ∃ U V g B Y shift,
+    (∀ (c : Bukh.Rank.Mesh.Coset F), ↑(g c) = c) ∧
+      (∀ u ∈ U, ∀ i ∈ I, 0 ≤ u.2 i ∧ u.2 i < ↑(2 * m)) ∧
+        (∀ u ∈ U, (B u).Nonempty) ∧
+          (∀ u ∈ U,
+              ∀ p ∈ B u,
+                g u.1 + (Bukh.Rank.Dual.psi F) p ∈ S ∧ ∀ (i : Fin r), ↑(u.2 i) ≤ f p i ∧ f p i < ↑(u.2 i) + ↑(L i)) ∧
+            Bukh.Rank.InputMass A F U (fun x => (∏ i, ↑(L i))⁻¹) (fun u => g u.1) B ε ∧
+              (∀ a ∈ U,
+                  ∀ b ∈ U,
+                    ∀ (y : Bukh.Rank.Mesh.Coset F × Bukh.Grid r),
+                      (y.1 = a.1 + b.1 ∧
+                          ∃ z ∈ Bukh.Rank.Angular.cube r 2,
+                            y.2 = Bukh.Rank.Angular.wrap I m (a.2 + b.2 + z + shift a.1 b.1)) →
+                        y ∈ V ∧
+                          Bukh.Rank.points F (fun u => g u.1) B a + Bukh.Rank.points F (fun u => g u.1) B b ⊆ Y y) ∧
+                (∀ y ∈ V, Y y ⊆ A + A) ∧ ∀ x ∈ A + A, {y ∈ V | x ∈ Y y}.card ≤ ∏ i, (2 * L i + 2)
+'Bukh.Rank.Mesh.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Moving.mesh_kernel {G : Type} [AddCommGroup G] {r s d : ℕ} (F : Bukh.Rank.Frame G r)
+  (β : Module.Basis (Fin s) ℝ ↥(Bukh.Rank.Dual.relSpace F))
+  (e : OrthonormalBasis (Fin d) ℝ ↥(Bukh.Rank.Dual.relSpace F)ᗮ) (ι : Fin s ⊕ Fin d ≃ Fin r) (m : ℕ) (hm : 0 < m)
+  (hβ : Submodule.span ℤ (Set.range ⇑β) = Bukh.Rank.Dual.dual (Bukh.Rank.Dual.relLattice F))
+  (hbij : Set.BijOn (Bukh.Rank.Dual.coords β) (↑(Bukh.Rank.Dual.relLattice F)) Set.univ) :
+  (∀ (k : Bukh.Grid r),
+      ∃ p ∈ (Bukh.Rank.Dual.psi F).ker,
+        ∀ (i : Fin r),
+          (Bukh.Rank.Moving.meshCoord F β e ι m) p i = if i ∈ Bukh.Rank.Moving.circles ι then 2 * ↑m * ↑(k i) else 0) ∧
+    (∀ p ∈ (Bukh.Rank.Dual.psi F).ker,
+        ∀ (i : Fin r),
+          ∃ a, (Bukh.Rank.Moving.meshCoord F β e ι m) p i = if i ∈ Bukh.Rank.Moving.circles ι then 2 * ↑m * ↑a else 0) ∧
+      ∀ p ∈ (Bukh.Rank.Dual.psi F).ker, (Bukh.Rank.Moving.meshCoord F β e ι m) p = 0 → p = 0
+'Bukh.Rank.Moving.mesh_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Moving.mesh_scale {r : ℕ} (Δ : Fin r → ℝ) {ε : ℝ} (hr : 1 ≤ r) (hε : 0 < ε) (hΔ : ∀ (i : Fin r), 0 < Δ i) :
+  have η := ε / (256 * ↑r);
+  have τ := ε / 64;
+  ∃ m e L,
+    0 < m ∧
+      0 < e ∧
+        ↑m * η ≤ ↑e ∧
+          ↑e ≤ 2 * ↑m * η ∧
+            (∀ (i : Fin r), 0 < L i) ∧
+              (∀ (i : Fin r), ↑m * Δ i ≤ ↑(L i)) ∧
+                (∀ (i : Fin r), ↑(L i) ≤ 2 * ↑m * Δ i) ∧
+                  ↑(∏ i, (2 * L i + 2)) * ((∏ i, ↑(L i))⁻¹ * Real.exp (-τ)) ≤ 2 ^ r
+'Bukh.Rank.Moving.mesh_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Angular.mesh_expansion {C : Type} {r : ℕ} [AddCommGroup C] (U V : Finset (C × Bukh.Grid r)) (D : Finset C)
+  (W : C × Bukh.Grid r → ℕ) (shift : C → C → Bukh.Grid r) {axes : List (Fin r)} {I : Finset (Fin r)} {m e : ℕ}
+  {w η τ : ℝ} (hu : U.Nonempty) (ha : ∀ (i : Fin r), i ∈ axes ↔ i ∈ I) (hn : axes.Nodup) (hm : 0 < m)
+  (he : ↑e ≤ 2 * ↑m * η) (hη : η ≤ 1 / 4) (hw : 0 ≤ w) (hp : Bukh.Rank.Angular.InPeriod I m (Finset.image Prod.snd U))
+  (hv : ∀ a ∈ U, ∀ b ∈ U, ∀ (y : C × Bukh.Grid r), Bukh.Rank.Angular.meshHit I m shift a b y → y ∈ V) :
+  ∃ J ⊆ I,
+    Bukh.Rank.Layers.PairExpansion D U V (fun x => w) (fun x => w * Real.exp (-τ)) Prod.fst
+        (Bukh.Rank.Angular.meshHit I m shift) W (2 ^ (r - J.card) * Real.exp (-(4 * ↑I.card * η + τ))) ∧
+      ∀ (first last : List (Fin r)),
+        first ++ last = axes →
+          ∃ c z E,
+            E.Nonempty ∧
+              (∀ x ∈ E, (c, x) ∈ U ∧ ∀ i ∉ first, x i = z i) ∧
+                e ^ (J ∩ first.toFinset).card ≤
+                  (Finset.image (Bukh.Rank.Compression.project (J ∩ first.toFinset)) E).card
+'Bukh.Rank.Angular.mesh_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Mesh.cell_masses {G : Type} [AddCommGroup G] {r s m e : ℕ} {S A : Finset G} {ε : ℝ} (F : Bukh.Rank.Frame G r)
+  [Fintype ↥F.H] (β : Module.Basis (Fin s) ℝ ↥(Bukh.Rank.Dual.relSpace F)) (I : Finset (Fin r)) (circles : List (Fin r))
+  (L : Fin r → ℕ) (f : Bukh.Grid r × ↥F.H →+ Fin r → ℝ) (ha : A.Nonempty) (hr : 1 ≤ r) (hε : 0 < ε) (hε' : ε ≤ 1)
+  (hβ : Submodule.span ℤ (Set.range ⇑β) = Bukh.Rank.Dual.dual (Bukh.Rank.Dual.relLattice F))
+  (hb : Set.BijOn (Bukh.Rank.Dual.coords β) (↑(Bukh.Rank.Dual.relLattice F)) Set.univ)
+  (hc : ∀ (i : Fin r), i ∈ circles ↔ i ∈ I) (hn : circles.Nodup) (hm : 0 < m) (he : ↑e ≤ 2 * ↑m * (ε / (256 * ↑r)))
+  (hL : ∀ (i : Fin r), 0 < L i) (hper : ∀ i ∈ I, L i ≤ 2 * m)
+  (hscale : ↑(∏ i, (2 * L i + 2)) * ((∏ i, ↑(L i))⁻¹ * Real.exp (-(ε / 64))) ≤ 2 ^ r)
+  (hsur :
+    ∀ (k : Bukh.Grid r), ∃ p ∈ (Bukh.Rank.Dual.psi F).ker, ∀ (i : Fin r), f p i = if i ∈ I then 2 * ↑m * ↑(k i) else 0)
+  (hint : ∀ p ∈ (Bukh.Rank.Dual.psi F).ker, ∀ (i : Fin r), ∃ a, f p i = if i ∈ I then 2 * ↑m * ↑a else 0)
+  (hw :
+    ∀ (p q : Bukh.Grid r × ↥F.H),
+      (∀ (i : Fin r), |f p i - f q i| ≤ ↑(L i)) →
+        ∀ (a : Fin s), |(Bukh.Rank.Dual.angle F β) p a - (Bukh.Rank.Dual.angle F β) q a| ≤ 1 / 8)
+  (hS : S ⊆ A) (hsize : (1 - ε / 32) * ↑A.card ≤ ↑S.card) :
+  ∃ U g B,
+    U.Nonempty ∧
+      (∀ (c : Bukh.Rank.Mesh.Coset F), ↑(g c) = c) ∧
+        (∀ u ∈ U, ∀ i ∈ I, 0 ≤ u.2 i ∧ u.2 i < ↑(2 * m)) ∧
+          (∀ u ∈ U, (B u).Nonempty) ∧
+            (∀ u ∈ U,
+                ∀ p ∈ B u,
+                  g u.1 + (Bukh.Rank.Dual.psi F) p ∈ S ∧ ∀ (i : Fin r), ↑(u.2 i) ≤ f p i ∧ f p i < ↑(u.2 i) + ↑(L i)) ∧
+              Bukh.Rank.InputMass A F U (fun x => (∏ i, ↑(L i))⁻¹) (fun u => g u.1) B ε ∧
+                ∀ (axes : List (Fin r)),
+                  ∃ J ⊆ I,
+                    Bukh.Rank.OutputMass A F U (fun x => (∏ i, ↑(L i))⁻¹) (fun u => g u.1) B axes J.card ε ∧
+                      ∀ (first last : List (Fin r)),
+                        first ++ last = circles →
+                          ∃ c z E,
+                            E.Nonempty ∧
+                              (∀ x ∈ E, (c, x) ∈ U ∧ ∀ i ∉ first, x i = z i) ∧
+                                e ^ (J ∩ first.toFinset).card ≤
+                                  (Finset.image (Bukh.Rank.Compression.project (J ∩ first.toFinset)) E).card
+'Bukh.Rank.Mesh.cell_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Moving.Layout.local_bound {G P C : Type} [AddCommGroup G] [AddCommGroup P] {r m : ℕ} {ψ : P →+ G}
+  {f : P →+ Fin r → ℝ} {g : C → G} {I : Finset (Fin r)} {L : Fin r → ℕ} {W : Fin r → ℝ} {U : Finset (C × (Fin r → ℤ))}
+  {S : G → Finset P} {T : Finset G} {B : C × (Fin r → ℤ) → Finset P} {t : G} {u : C × (Fin r → ℤ)}
+  (H : Bukh.Rank.Moving.Layout ψ f g I m L W U S T B) (hu : u ∈ U) (ht : t ∈ T) :
+  ↑(Bukh.Rank.Moving.active ψ g S B u t).card ≤ ∏ i, 2 * (W i / ↑(L i))
+'Bukh.Rank.Moving.Layout.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Moving.Layout.total_bound {G P C : Type} [AddCommGroup G] [AddCommGroup P] {r m : ℕ} {ψ : P →+ G}
+  {f : P →+ Fin r → ℝ} {g : C → G} {I : Finset (Fin r)} {L : Fin r → ℕ} {W : Fin r → ℝ} {U : Finset (C × (Fin r → ℤ))}
+  {S : G → Finset P} {T : Finset G} {B : C × (Fin r → ℤ) → Finset P} {t : G}
+  (H : Bukh.Rank.Moving.Layout ψ f g I m L W U S T B) (ht : t ∈ T) :
+  ∑ u ∈ U, ↑(Bukh.Rank.Moving.active ψ g S B u t).card ≤ ∏ i, 2 * W i
+'Bukh.Rank.Moving.Layout.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Moving.Layout.strip {G P C : Type} [AddCommGroup G] [AddCommGroup P] {r m : ℕ} {ψ : P →+ G}
+  {f : P →+ Fin r → ℝ} {g : C → G} {I : Finset (Fin r)} {L : Fin r → ℕ} {W : Fin r → ℝ} {U : Finset (C × (Fin r → ℤ))}
+  {S : G → Finset P} {T : Finset G} {B : C × (Fin r → ℤ) → Finset P} (H : Bukh.Rank.Moving.Layout ψ f g I m L W U S T B)
+  {c : C} {E : Finset (Fin r → ℤ)} (he : E.Nonempty) (hE : ∀ x ∈ E, (c, x) ∈ U) (D J : Finset (Fin r))
+  (htail : ∀ x ∈ E, ∀ y ∈ E, ∀ i ∉ D, x i = y i) (prj : (Fin r → ℤ) → Fin r → ℤ)
+  (hp : ∀ (x y : Fin r → ℤ), (∀ i ∈ J, x i = y i) → prj x = prj y) :
+  ∃ M p₀,
+    M.Nonempty ∧
+      M ⊆ T ∧
+        ↑(Finset.image prj E).card ≤ ↑M.card * ∏ i ∈ J, 2 * W i ∧
+          ∀ t ∈ M, (S t).Nonempty ∧ ∀ a ∈ S t, ∃ p, t + ψ a = g c + ψ p ∧ ∀ i ∉ D, |f p i - f p₀ i| ≤ W i
+'Bukh.Rank.Moving.Layout.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Moving.strip_count {G P C : Type} [AddCommGroup G] [AddCommGroup P] {r s d m e : ℕ} {ε : ℝ} {ψ : P →+ G}
+  {f : P →+ Fin r → ℝ} {g : C → G} {I : Finset (Fin r)} {L : Fin r → ℕ} {W : Fin r → ℝ} {U : Finset (C × Bukh.Grid r)}
+  {S : G → Finset P} {T : Finset G} {B : C × Bukh.Grid r → Finset P} (H : Bukh.Rank.Moving.Layout ψ f g I m L W U S T B)
+  (ι : Fin s ⊕ Fin d ≃ Fin r) (J : Finset (Fin s)) (μ w : Fin s → ℝ) (hμ : ∀ (i : Fin s), 0 < μ i)
+  (hw : ∀ (K : Finset (Fin s)), ∏ i ∈ K, w i * μ i ≤ (4 * √↑r * ↑s) ^ K.card * (↑s + 1) ^ (2 * s))
+  (hW : ∀ (i : Fin s), W (Bukh.Rank.Moving.arc ι i) = 2 * ↑m * w i) (he : 0 < e) (hε : 0 < ε) (hε' : ε ≤ 1)
+  (hgrid : ↑m * (ε / (256 * ↑r)) ≤ ↑e) (hr : 1 ≤ r) (hs : s ≤ r)
+  (hf :
+    ∀ (first last : List (Fin r)),
+      first ++ last = List.ofFn (Bukh.Rank.Moving.arc ι) →
+        ∃ c z E,
+          E.Nonempty ∧
+            (∀ x ∈ E, (c, x) ∈ U ∧ ∀ i ∉ first, x i = z i) ∧
+              e ^ (Finset.image (Bukh.Rank.Moving.arc ι) J ∩ first.toFinset).card ≤
+                (Finset.image (Bukh.Rank.Compression.project (Finset.image (Bukh.Rank.Moving.arc ι) J ∩ first.toFinset))
+                    E).card)
+  (q : ℕ) :
+  ∃ M c p₀,
+    M.Nonempty ∧
+      M ⊆ T ∧
+        ∏ i ∈ J ∩ Bukh.Rank.Dual.initial s q, μ i ≤ ↑M.card * (4096 * (↑r + 1) ^ 5 / ε) ^ r ∧
+          ∀ t ∈ M,
+            (S t).Nonempty ∧
+              ∀ a ∈ S t,
+                ∃ p,
+                  t + ψ a = g c + ψ p ∧
+                    (∀ (i : Fin s),
+                        q ≤ ↑i →
+                          |f p (Bukh.Rank.Moving.arc ι i) - f p₀ (Bukh.Rank.Moving.arc ι i)| ≤
+                            W (Bukh.Rank.Moving.arc ι i)) ∧
+                      ∀ (i : Fin d), |f p (ι (Sum.inr i)) - f p₀ (ι (Sum.inr i))| ≤ W (ι (Sum.inr i))
+'Bukh.Rank.Moving.strip_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Moving.cluster_lift {G : Type} [AddCommGroup G] {r s d q : ℕ} {A T B : Finset G} {w v δ : ℝ}
+  (F : Bukh.Rank.Frame G r) (hr : 1 ≤ r) (hq : q ≤ s) (x β : Module.Basis (Fin s) ℝ ↥(Bukh.Rank.Dual.relSpace F))
+  (e : OrthonormalBasis (Fin d) ℝ ↥(Bukh.Rank.Dual.relSpace F)ᗮ) (ι : Fin s ⊕ Fin d ≃ Fin r) (m : ℕ) (hm : 0 < m)
+  (hx : Bukh.Rank.Dual.Greedy (Bukh.Rank.Dual.relLattice F) x)
+  (hβ : Submodule.span ℤ (Set.range ⇑β) = Bukh.Rank.Dual.dual (Bukh.Rank.Dual.relLattice F))
+  (hd : ∀ (J : Finset (Fin s)), ∏ i ∈ J, ‖x i‖ * ‖β i‖ ≤ ↑s ^ J.card * (↑s + 1) ^ (2 * s)) (hs : s + d ≤ r)
+  (hb : B.Nonempty) (ha : B ⊆ A) (g : G) (p₀ : Bukh.Grid r × ↥F.H)
+  (hl :
+    ∀ a ∈ B,
+      ∃ p,
+        a = g + (Bukh.Rank.Dual.psi F) p ∧
+          (∀ (i : Fin s),
+              q ≤ ↑i →
+                |(Bukh.Rank.Moving.meshCoord F β e ι m) p (ι (Sum.inl i)) -
+                      (Bukh.Rank.Moving.meshCoord F β e ι m) p₀ (ι (Sum.inl i))| ≤
+                  2 * ↑m * (4 * √↑r * ‖β i‖)) ∧
+            ∀ (i : Fin d),
+              |(Bukh.Rank.Moving.meshCoord F β e ι m) p (ι (Sum.inr i)) -
+                    (Bukh.Rank.Moving.meshCoord F β e ι m) p₀ (ι (Sum.inr i))| ≤
+                2 * ↑m * (4 * √↑r))
+  (hc :
+    Real.log (↑(Bukh.Rank.Dual.rounded β (Bukh.Rank.Dual.initial s q)) * ↑(Bukh.Rank.Projection.projectionFactor r)) ≤
+      w + δ)
+  (hcount :
+    Real.log ((11 * (↑r + 1)) ^ s * (↑s + 1) ^ (3 * s) * (8 * (↑r + 1) + 1) ^ d * ↑(Bukh.Rank.boxFactor r)) +
+          Real.log ↑A.card -
+        Real.log ↑B.card ≤
+      Real.log ↑T.card - v + δ) :
+  Bukh.Rank.Cluster A T (F.box F.l) r q w v δ
+'Bukh.Rank.Moving.cluster_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.axis_prefixes {G : Type} [AddCommGroup G] {r L : ℕ} {A T : Finset G} {ε δ : ℝ} {F : Bukh.Rank.Frame G r}
+  {S : G → Finset (Bukh.Grid r × ↥F.H)} {Ω : Type} [Fintype ↥F.H] {U : Finset Ω} {μ : Ω → ℝ}
+  {B : Ω → Finset (Bukh.Grid r × ↥F.H)} (ha : A.Nonempty) (hc : Bukh.Covers A T (F.box F.l)) (hε : 0 < ε)
+  (hs : Bukh.Rank.Pieces A T F ε S) (active : Ω → G → Finset (Bukh.Grid r × ↥F.H)) (hμ : ∀ u ∈ U, 0 ≤ μ u)
+  (hcov : ∀ u ∈ U, ∀ p ∈ B u, ∃ t ∈ T, ∃ l ∈ active u t, ∃ a ∈ S t, p = l + a)
+  (hne : ∀ u ∈ U, ∀ t ∈ T, (active u t).Nonempty → (S t).Nonempty) (hle : ∀ u ∈ U, ∀ t ∈ T, (active u t).card ≤ L)
+  (hM : ∀ t ∈ T, ∑ u ∈ U, μ u * ↑(active u t).card ≤ ↑L)
+  (hcost :
+    have R := (T.card * L) ^ r * ⌈32 * ↑T.card * ↑(F.box F.l).card / (ε * ↑A.card)⌉₊;
+    ↑((2 * (Nat.log 2 R + 1)) ^ r) * ↑L ≤ ε / (32 * 2 ^ r) * Real.exp δ) :
+  ∃ axes,
+    (∀ (i : Fin r), i ∈ axes) ∧
+      ∀ (I : Finset (Fin r)),
+        (∀ (first last : List (Fin r)),
+            first ++ last = axes →
+              ∀ J ⊆ I, ε * ↑A.card / (32 * 2 ^ r) ≤ ∑ u ∈ U, μ u * ↑(Bukh.Rank.projectedCount first J (B u))) →
+          ∃ a,
+            Bukh.Prefix.part a.z a.n = ↑I.card ∧
+              ∀ (q : ℕ),
+                0 < q →
+                  q ≤ a.n →
+                    Bukh.Rank.AxisMass A T (F.box F.l) r q (Bukh.Prefix.part a.c q) (Bukh.Prefix.seen a.c a.z q) δ
+'Bukh.Rank.axis_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.axis_cost {G : Type} [AddCommGroup G] {A T P : Finset G} {K ε : ℝ} {r L h : ℕ} (ha : A.Nonempty)
+  (hc : Bukh.Covers A T P) (hk : 2 ≤ K) (hε : 0 < ε) (hε' : ε ≤ 1) (hh : ↑h ≤ Bukh.Rank.kappa K)
+  (hr : ↑r ≤ 10 ^ 33 * Bukh.Rank.kappa K)
+  (hcap :
+    Bukh.Rank.Cost A T P ≤
+      Bukh.Prefix.cap (10 ^ 66 * Bukh.Rank.scaleR K ε) (Bukh.Rank.rate (10 ^ 66) (Bukh.Rank.factor K h)))
+  (hL : 1 ≤ L) (hlog : Real.log ↑L ≤ 10 ^ 50 * Bukh.Rank.scaleR K ε) :
+  have R := (T.card * L) ^ r * ⌈32 * ↑T.card * ↑P.card / (ε * ↑A.card)⌉₊;
+  ↑((2 * (Nat.log 2 R + 1)) ^ r) * ↑L ≤ ε / (32 * 2 ^ r) * Real.exp (10 ^ 64 * Bukh.Rank.scaleR K ε)
+'Bukh.Rank.axis_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Moving.relation_prefixes {G C : Type} [AddCommGroup G] {r s d m e : ℕ} {K ε : ℝ} {A T : Finset G}
+  {F : Bukh.Rank.Frame G r} {S : G → Finset (Bukh.Grid r × ↥F.H)} {U : Finset (C × Bukh.Grid r)}
+  {B : C × Bukh.Grid r → Finset (Bukh.Grid r × ↥F.H)} {g : C → G} {L : Fin r → ℕ} (ha : A.Nonempty)
+  (hs : Bukh.Rank.Pieces A T F ε S) (hk : 2 ≤ K) (hε : 0 < ε) (hε' : ε ≤ 1) (hr : 1 ≤ r)
+  (hr' : ↑r ≤ 10 ^ 33 * Bukh.Rank.kappa K) (hsd : s + d ≤ r) (x β : Module.Basis (Fin s) ℝ ↥(Bukh.Rank.Dual.relSpace F))
+  (u : OrthonormalBasis (Fin d) ℝ ↥(Bukh.Rank.Dual.relSpace F)ᗮ) (ι : Fin s ⊕ Fin d ≃ Fin r)
+  (hx : Bukh.Rank.Dual.Greedy (Bukh.Rank.Dual.relLattice F) x) (hgap : ∀ (i : Fin s), 2 < ‖x i‖)
+  (hβ : Submodule.span ℤ (Set.range ⇑β) = Bukh.Rank.Dual.dual (Bukh.Rank.Dual.relLattice F))
+  (hd : ∀ (J : Finset (Fin s)), ∏ i ∈ J, ‖x i‖ * ‖β i‖ ≤ ↑s ^ J.card * (↑s + 1) ^ (2 * s))
+  (hw :
+    ∀ (J : Finset (Fin s)),
+      ∏ i ∈ J, Bukh.Rank.Dual.window r (β i) * ‖x i‖ ≤ (4 * √↑r * ↑s) ^ J.card * (↑s + 1) ^ (2 * s))
+  (hm : 0 < m) (he : 0 < e) (hgrid : ↑m * (ε / (256 * ↑r)) ≤ ↑e)
+  (H :
+    Bukh.Rank.Moving.Layout (Bukh.Rank.Dual.psi F) (Bukh.Rank.Moving.meshCoord F β u ι m) g (Bukh.Rank.Moving.circles ι)
+      m L (fun i => 2 * ↑m * Bukh.Rank.Moving.spanSize F β ι i) U S T B)
+  (J : Finset (Fin r)) (hJ : J ⊆ Bukh.Rank.Moving.circles ι)
+  (hf :
+    ∀ (first last : List (Fin r)),
+      first ++ last = List.ofFn (Bukh.Rank.Moving.arc ι) →
+        ∃ c z E,
+          E.Nonempty ∧
+            (∀ x ∈ E, (c, x) ∈ U ∧ ∀ i ∉ first, x i = z i) ∧
+              e ^ (J ∩ first.toFinset).card ≤
+                (Finset.image (Bukh.Rank.Compression.project (J ∩ first.toFinset)) E).card) :
+  ∃ b,
+    Bukh.Prefix.part b.z b.n = ↑J.card ∧
+      ∀ (q : ℕ),
+        0 < q →
+          q ≤ b.n →
+            Bukh.Rank.Cluster A T (F.box F.l) r q (Bukh.Prefix.part b.c q) (Bukh.Prefix.seen b.c b.z q)
+              (10 ^ 64 * Bukh.Rank.scaleR K ε)
+'Bukh.Rank.Moving.relation_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.Moving.window_budget {K ε : ℝ} {r : ℕ} (hk : 2 ≤ K) (hε : 0 < ε) (hε' : ε ≤ 1)
+  (hr : ↑r ≤ 10 ^ 33 * Bukh.Rank.kappa K) :
+  0 ≤ 10 ^ 64 * Bukh.Rank.scaleR K ε ∧
+    3 * (10 ^ 64 * Bukh.Rank.scaleR K ε) + 2 * (Real.log K + ↑r * Real.log 6) ≤ 10 ^ 66 * Bukh.Rank.scaleR K ε
+'Bukh.Rank.Moving.window_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.cell_estimates {G : Type} [AddCommGroup G] {r : ℕ} {A T : Finset G} {K ε : ℝ} {h : ℕ}
+  (F : Bukh.Rank.Frame G r) (ha : A.Nonempty) (hc : Bukh.Covers A T (F.box F.l)) (hk : 2 ≤ K) (hε : 0 < ε) (hε' : ε ≤ 1)
+  (hh : ↑h ≤ Bukh.Rank.kappa K) (hr : 1 ≤ r) (hr' : ↑r ≤ 10 ^ 33 * Bukh.Rank.kappa K)
+  (hcap :
+    Bukh.Rank.Cost A T (F.box F.l) ≤
+      Bukh.Prefix.cap (10 ^ 66 * Bukh.Rank.scaleR K ε) (Bukh.Rank.rate (10 ^ 66) (Bukh.Rank.factor K h))) :
+  Bukh.Rank.CellEstimates A T (F.box F.l) r K ε (10 ^ 66 * Bukh.Rank.scaleR K ε)
+'Bukh.Rank.cell_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.moving_windows : Bukh.Rank.MovingWindows (10 ^ 66) (10 ^ 32)
+'Bukh.Rank.moving_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.sharp_rank : Bukh.Rank.RankBound
+'Bukh.Rank.sharp_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bukh.Rank.covering_rank :
+  ∃ D,
+    0 < D ∧
+      ∀ (G : Type) [inst : AddCommGroup G] (A : Finset G),
+        A.Nonempty →
+          ∀ (K ε : ℝ),
+            2 ≤ K →
+              ↑(A + A).card ≤ K * ↑A.card →
+                0 < ε →
+                  ε ≤ 1 →
+                    ∀ (h m : ℕ),
+                      ↑h ≤ Real.log K / Real.log 2 →
+                        1 ≤ m →
+                          have κ := Real.log K / Real.log 2;
+                          have j := ⌊κ + ε⌋₊;
+                          ∃ T P r H l x,
+                            A ⊆ T + P ∧
+                              r ≤ j + h ∧
+                                P.card ≤ A.card ∧
+                                  ↑T.card ≤
+                                      (3 * ↑m) ^ (j + h) *
+                                        Real.exp
+                                          (D * (κ * Real.log ((2 + κ) / ε)) * (1 + Real.log ((2 + κ) / (1 + ↑h))) ^ 2) ∧
+                                    H.carrier.Finite ∧
+                                      (∀ (i : Fin r), 0 < l i) ∧
+                                        (∀ (a : G),
+                                            a ∈ P ↔
+                                              ∃ y ∈ H,
+                                                ∃ z, (∀ (i : Fin r), (z i).natAbs ≤ l i) ∧ a = y + ∑ i, z i • x i) ∧
+                                          ∀ y ∈ H,
+                                            ∀ y' ∈ H,
+                                              ∀ (z z' : Fin r → ℤ),
+                                                (∀ (i : Fin r), (z i).natAbs ≤ m * l i) →
+                                                  (∀ (i : Fin r), (z' i).natAbs ≤ m * l i) →
+                                                    y + ∑ i, z i • x i = y' + ∑ i, z' i • x i → y = y' ∧ z = z'
+'Bukh.Rank.covering_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

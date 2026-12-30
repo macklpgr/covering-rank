@@ -1,6 +1,6 @@
 import Research.Savings
 
-/-! The remaining hypotheses, before the finite-set reductions. -/
+/-! The geometric hypotheses, before the finite-set reductions. -/
 noncomputable section
 namespace Bukh.Rank
 open Real Prefix

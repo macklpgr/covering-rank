@@ -1,4 +1,4 @@
-import Research.Starting
+import Research.Sharp
 import Research.Small
 import Research.Relation
 import Research.FibreBound
@@ -170,3 +170,60 @@ import Research.Angular
 #print axioms Bukh.Rank.Dual.grid_cluster_cover
 #check Bukh.Rank.Dual.cluster_of_lifts
 #print axioms Bukh.Rank.Dual.cluster_of_lifts
+
+#check Bukh.Rank.exists_pieces
+#print axioms Bukh.Rank.exists_pieces
+
+#check Bukh.Rank.Mesh.cells
+#print axioms Bukh.Rank.Mesh.cells
+
+#check Bukh.Rank.Moving.mesh_kernel
+#print axioms Bukh.Rank.Moving.mesh_kernel
+
+#check Bukh.Rank.Moving.mesh_scale
+#print axioms Bukh.Rank.Moving.mesh_scale
+
+#check Bukh.Rank.Angular.mesh_expansion
+#print axioms Bukh.Rank.Angular.mesh_expansion
+
+#check Bukh.Rank.Mesh.cell_masses
+#print axioms Bukh.Rank.Mesh.cell_masses
+
+#check Bukh.Rank.Moving.Layout.local_bound
+#print axioms Bukh.Rank.Moving.Layout.local_bound
+
+#check Bukh.Rank.Moving.Layout.total_bound
+#print axioms Bukh.Rank.Moving.Layout.total_bound
+
+#check Bukh.Rank.Moving.Layout.strip
+#print axioms Bukh.Rank.Moving.Layout.strip
+
+#check Bukh.Rank.Moving.strip_count
+#print axioms Bukh.Rank.Moving.strip_count
+
+#check Bukh.Rank.Moving.cluster_lift
+#print axioms Bukh.Rank.Moving.cluster_lift
+
+#check Bukh.Rank.axis_prefixes
+#print axioms Bukh.Rank.axis_prefixes
+
+#check Bukh.Rank.axis_cost
+#print axioms Bukh.Rank.axis_cost
+
+#check Bukh.Rank.Moving.relation_prefixes
+#print axioms Bukh.Rank.Moving.relation_prefixes
+
+#check Bukh.Rank.Moving.window_budget
+#print axioms Bukh.Rank.Moving.window_budget
+
+#check Bukh.Rank.cell_estimates
+#print axioms Bukh.Rank.cell_estimates
+
+#check Bukh.Rank.moving_windows
+#print axioms Bukh.Rank.moving_windows
+
+#check Bukh.Rank.sharp_rank
+#print axioms Bukh.Rank.sharp_rank
+
+#check Bukh.Rank.covering_rank
+#print axioms Bukh.Rank.covering_rank

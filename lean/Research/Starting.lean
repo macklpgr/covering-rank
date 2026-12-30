@@ -25,7 +25,7 @@ theorem starting_box (ha : A.Nonempty) (hk : 2 ≤ K) (hK : doubling A ≤ K) :
     (companion_cover ha hk hK)
 
 /-- Unconditional logarithmic rank. The coefficient 10^32 is inherited
-from the convex cover. The sharp coefficient still needs the windows. -/
+from the convex cover. Research.Sharp obtains the sharp coefficient. -/
 theorem logarithmic_rank (ha : A.Nonempty) (hk : 2 ≤ K) (hK : doubling A ≤ K)
     (m : ℕ) (hm : 1 ≤ m) :
     Goal A ⌊10^32 * kappa K⌋₊ m (10^67 * scaleR K 1) := by
@@ -46,8 +46,7 @@ theorem logarithmic_rank (ha : A.Nonempty) (hk : 2 ≤ K) (hK : doubling A ≤ K
   rw [scaleR,div_one]
   linarith only [h1,h5,mul_le_mul_of_nonneg_left hl (by linarith : 0 ≤ kappa K)]
 
-/-- The general rank and translate exponents now depend only on the
-moving-window estimates. -/
+/-- Transfer from the moving-window estimates to the full parameter bound. -/
 theorem rank_of_moving_windows (hc : 10^66 ≤ C) (hw : MovingWindows C (10^32)) :
     RankBound :=
   rank_of_cells (by norm_num : (2:ℝ) ≤ 10^32) (by convert hc using 1; norm_num)

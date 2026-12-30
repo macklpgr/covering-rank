@@ -125,7 +125,7 @@ structure OrderData where
   pos : ∀ i, 0 ≤ c i
   binary : ∀ i, z i = 0 ∨ z i = 1
 
-/-- The missing two window estimates at a particular box. Neither
+/-- The two window estimates at a particular box. Neither
 a new cover of A nor a bound on total marked cost is an input. -/
 def Windows (A T P : Finset G) (r e : ℕ) (K R : ℝ) : Prop :=
   ∃ (δ : ℝ) (a b : OrderData), 0 ≤ δ ∧ 3*δ + 2*(log K + r * log 6) ≤ R ∧
