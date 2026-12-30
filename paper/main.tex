@@ -43,7 +43,7 @@ linkcolor=coal,citecolor=coal,urlcolor=coal}
 {\fontsize{23}{27}\selectfont Small doubling and the rank\\of a covering progression\par}
 \vspace{4mm}
 Mack Grenfell\\[1mm]
-28 December 2026 \quad Revised 29 December 2026
+28 December 2026 \quad Revised 30 December 2026
 \end{center}
 
 \begin{abstract}\noindent
@@ -807,9 +807,9 @@ $r\log k=O(\kappa k)$.
 The leading coefficient one in the rank bound is necessary for a translate count bounded in terms of $K$ and $m$ alone. Take $A=[0,n)^j\cap\Z^j$ and $K=2^j$. Each translate of a box of rank below $j$ lies in a proper affine subspace and meets $A$ in at most $n^{j-1}$ points by projection onto suitable coordinates. Let $n$ grow for fixed $j$. For the height coefficient take $A=[0,2^b)\cap\Z$ with positive integer $b$ and the pair $1,2^b$. Its sumset has $|A|\,2^b$ points and the doubling ratio tends to two. For a comparison at arbitrarily large fixed $K=2^j$, take the $j$-fold product.
 
 \clearpage
-\section*{Two bounds checked in Lean}
+\section*{Two further bounds checked in Lean}
 The distinction between one translate and many matters for the proof.
-Here are the bounds obtained without any moving-window hypothesis.
+Both bounds here have direct proofs without moving windows.
 Keep $K\ge2$, $|A+A|\le K|A|$, $0<\varepsilon\le1$, $j=\lfloor\kappa+\varepsilon\rfloor$
 and let $m\ge1$ be an integer. In both cases we cover $A$ by translates of
 one symmetric $m$-proper coset box of size at most $|A|$.
@@ -874,29 +874,103 @@ The centres have digits in $\{1,4,7\}$. This interval has $1457$ sums. Its base-
 $17^3=4913$ sums because carries no longer identify them.
 
 \clearpage
+\section*{A finite mesh proof in Lean}
+The Lean proof of Theorem~\ref{thm:angular-rank} uses the same mesh for both lists.
+We give the incidence calculation to explain how it handles carries.
+
+\subsection*{Input and output positions}
+Discard pieces of size below $\varepsilon|A|/(32N)$. Put
+$\eta=\varepsilon/(256r)$ and $\tau=\varepsilon/64$ at a step with
+$r>j$. Multiply all $\widetilde\beta$-coordinates by $2n$, so each
+circle has period $2n$. Choose $n$ large enough that there are
+positive integers $p$ and $L_i$ with
+\[
+ n\eta\le p\le2n\eta,\qquad
+ n\delta_i\le L_i\le2n\delta_i,\qquad r\le\tau L_i.
+\]
+Use integer positions $a$, with $0\le a_i<2n$ on circles, and
+windows $\prod_i[a_i,a_i+L_i)$. A point with scaled lift $v$
+occurs at the positions $\lfloor v\rfloor-k$, $0\le k_i<L_i$,
+reducing on circles. Every required period shift is realized by a
+unique kernel element. These positions are distinct, so the weight
+$\lambda=1/\prod_i L_i$ gives each retained point total mass one.
+
+For cosets $c,c'$ take a scaled lift $t$ of $g_c+g_{c'}-g_{c+c'}$.
+For input positions $a,b$ count every output position
+$a+b+\lfloor t\rfloor+z$, $z\in\{0,1\}^r$, with the same reductions.
+For any sum of points in these windows, let $v$ be a scaled lift
+relative to $g_{c+c'}$. All the output positions just counted lie among
+\[
+ \lfloor v\rfloor+\mathbf1-k,\qquad 0\le k_i<2L_i+2.
+\]
+Indeed the two displacements in coordinate $i$ lie in $[0,L_i)$
+and the fractional part of $t_i$ lies in $[0,1)$. The formula is
+independent of the lift modulo periods. With weight $\lambda e^{-\tau}$
+each sum has total mass at most
+$2^r e^{-\tau}\prod_i(1+1/L_i)\le2^r$.
+
+\subsection*{One set of marks for every prefix}
+Compress the full support of input positions in each coset. Choose
+$J$ of maximum size with coordinates at least $p$ at some compressed
+point. Every compressed positive layer lies in this support by
+monotonicity. The grid form of Lemma~\ref{lem:angular-torus}, with
+the unit carries $z$ above, gives the factor
+$2^{r-|J|}\exp(-4s\eta-\tau)$ in weighted expansion.
+Here $4s\eta+\tau\le\varepsilon/32$.
+
+For a piece and an active lift of its centre with scaled coordinates
+$u$, record $a-u$. In each coordinate its range has length at most
+$2nw_i$. Distinct pairs of positions and lifts differ by a nonzero
+integer in some coordinate, since the positions use fixed period
+representatives. At a fixed position, distinct shifts remain at least one unit
+apart in some coordinate after division by $L_i$. Counting unit cells bounds both
+the total weighted multiplicity and the maximum multiplicity by
+$\prod_i(4nw_i/L_i)$. This gives the first list. For the second,
+choose the tail of a point witnessing the marked prefix just after
+the first $q$ compressions. The projection on $J\cap[q]$
+has at least $p^{|J\cap[q]|}$ positions. The same count bounds one
+piece's contribution by $\prod_{i\in J\cap[q]}4nw_i$. Use a
+contributing lift for each piece and keep its shift for the entire
+piece. This gives the common projected bounds used above.
+
+\subsection*{Uniformity of the constant}
+Put $X=\kappa\log(L/\varepsilon)$ and $C=10^{66}$. The formal
+iteration uses $a=(16CB_0)^{-1}$. For $r\le10^{33}\kappa$ and
+$V\le (CX+CX/(4a^2))\exp(1)$, both lists use the same error
+$\delta=10^{64}X$. In particular
+\[
+ 3\delta+2(\log K+r\log6)\le CX.
+\]
+The starting cover and every step before stopping satisfy these
+cutoffs. Thus the constant in the exponent is independent of
+the mesh, the ambient group and all four parameters $K,\varepsilon,h,m$.
+
+\clearpage
 \section*{Contributions and use of AI}
 Mack Grenfell directed the work. GPT-6.3 Astra (Codex) found the
-arguments and drafted and wrote the paper. Each core step received
+arguments and wrote the original paper. Each core step received
 one independent AI check by hand derivation. Claude Opus checked
 the starting cover in \cite{cover}. Claude Sonnet checked the
 geometric lemmas, both lists of savings, the iteration and the
 final normalization. The original tests sampled window
 positions and checked finite cases of the list estimates.
 
-Codex added the preceding two bounds, extended the Lean proofs and
-wrote tests of compression, subgroup cutoffs, properness and carries.
-Separate Codex agents developed parts of the geometry and checked
-the argument for one translate. No person has checked the proofs.
-This paper has not been peer reviewed.
+Codex added the two further bounds, extended the Lean development
+and wrote tests of compression, subgroup cutoffs, properness and
+carries. In this revision Codex supplied the finite mesh argument
+and completed the Lean proof of Theorem~\ref{thm:angular-rank}.
+Separate Codex agents developed and checked parts of the geometry,
+incidence counts, prefix estimates and transfer to finite sets.
+No person has checked the proofs. This paper has not been peer reviewed.
 
-Lean proves the two bounds on the preceding page, including size
-normalization. For Theorem~\ref{thm:angular-rank} it also verifies
-weighted expansion, dual lattice and projection constructions,
-a finite grid version of angular expansion, and the deductions
-from window estimates to both savings and the final bound.
-The construction of the moving windows with the required mass,
-fibre, cluster and uniform error estimates remains a paper argument.
-The general sharp rank bound is therefore conditional in Lean.
+In \texttt{Research/Sharp.lean}, the theorem
+\texttt{Bukh.Rank.covering\_rank} starts from the sumset
+inequality \mbox{$|A+A|\le K|A|$}. It gives
+the generators, the subgroup and injectivity on the enlarged box.
+The proof uses the pinned Lean version of the starting cover from
+\cite{cover}. The formal statement covers all $\varepsilon,h,m$ of
+Theorem~\ref{thm:angular-rank}. It does not include the application
+to dilates or the lower-bound examples.
 \par\smallskip\noindent\url{https://github.com/macklpgr/covering-rank}
 
 \begin{thebibliography}{99}\raggedright

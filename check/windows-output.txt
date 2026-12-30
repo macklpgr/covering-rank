@@ -1,0 +1,2 @@
+Cyclic grids with three cosets: 56
+Output positions with carries: 476928
